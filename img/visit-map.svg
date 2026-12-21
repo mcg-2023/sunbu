@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 640" font-family="Malgun Gothic, sans-serif" text-anchor="middle">
+<title>선부역 1번 출구에서 선부광장로 23 세이브시티 4층 선부신의손까지의 약도</title>
+<defs>
+  <path id="route-arrow" d="M-6-5 5 0-6 5-3 0Z" fill="#ffd337"/>
+  <linearGradient id="light" x2="1" y2="1">
+    <stop stop-color="#90b2cb"/><stop offset="1" stop-color="#4a6d89"/>
+  </linearGradient>
+  <linearGradient id="dark" x2=".8" y2="1">
+    <stop stop-color="#537692"/><stop offset="1" stop-color="#20384e"/>
+  </linearGradient>
+  <linearGradient id="shade">
+    <stop stop-color="#5d5856" stop-opacity=".27"/><stop offset="1" stop-color="#5d5856" stop-opacity=".06"/>
+  </linearGradient>
+  <linearGradient id="green" x2="1" y2=".7">
+    <stop stop-color="#7cb825"/><stop offset=".55" stop-color="#488d09"/><stop offset="1" stop-color="#246008"/>
+  </linearGradient>
+  <pattern id="panes" width="6" height="12" patternUnits="userSpaceOnUse">
+    <path d="M0 12V0H6" stroke="white" opacity=".27" fill="none" stroke-width=".9"/>
+  </pattern>
+  <g id="tree">
+    <ellipse cx="11" cy="1" rx="15" ry="6" fill="url(#shade)"/>
+    <path d="M0 1v-20" stroke="#996e41" stroke-width="3"/>
+    <ellipse cx="2" cy="-18" rx="11" ry="12" fill="url(#green)"/>
+    <circle cx="-7" cy="-11" r="7" fill="url(#green)"/>
+  </g>
+  <g id="vent">
+    <path d="M-8 0 1-5 10 0 1 5Z" fill="#fff"/>
+    <path d="M-8 0 1 5 10 0V3L1 8-8 3Z" fill="#bebbb7"/>
+    <ellipse rx="4" ry="2.2" fill="#dfdcd8"/>
+  </g>
+  <g id="tower">
+    <path d="M-29 0 30-1 59 9 24 25 0 17Z" fill="url(#shade)"/>
+    <path d="M-30-75 0-58V17L-30 0Z" fill="#f6f5f4"/>
+    <path d="M0-58 30-75V0L0 17Z" fill="#cbc9cb"/>
+    <g transform="translate(-28 -70) skewY(29.5)">
+      <rect width="26" height="65" fill="url(#light)"/><rect width="26" height="65" fill="url(#panes)"/>
+    </g>
+    <g transform="translate(2 -55) skewY(-29.5)">
+      <rect width="26" height="65" fill="url(#dark)"/><rect width="26" height="65" fill="url(#panes)"/>
+    </g>
+    <path d="M-30-75 0-92 30-75 0-58Z" fill="white" stroke="#eceaea"/>
+    <path d="M-25-75 0-89 25-75 0-61Z" fill="#f1f0ef"/>
+    <use href="#vent" transform="translate(-7 -74) scale(.65)"/>
+    <use href="#vent" transform="translate(6 -80) scale(.65)"/>
+  </g>
+  <g id="row">
+    <path d="M0 0h8v13H0zM11 0h8v13h-8zM22 0h8v13h-8zM33 0h8v13h-8zM44 0h8v13h-8z"/>
+  </g>
+  <g id="windows">
+    <use href="#row"/><use href="#row" y="23"/><use href="#row" y="46"/><use href="#row" y="69"/>
+  </g>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="4" stdDeviation="2" flood-color="#142d2e" flood-opacity=".22"/>
+  </filter>
+</defs>
+<rect width="840" height="640" fill="white"/>
+<!-- 정지로와 선부광장로 -->
+<path d="M-20 204 381 64 533 69 860 231M-18 39 125 308M687 323 854 181"
+  fill="none" stroke="#ededed" stroke-width="16" stroke-linejoin="round"/>
+<path fill="#e5e7e8" d="M412 0H500L489 172 Q487 212 520 227 L840 382 V488
+  Q420 312 0 475 V352 L365 206 Q401 192 403 154Z"/>
+<!-- 중앙 보행섬 -->
+<path d="M444 238 Q421 280 375 298 L279 349 Q430 335 575 357
+  L505 305 Q461 281 444 238Z" fill="#fff"/>
+<path d="M0 475 Q420 312 840 488 V640H0Z" fill="#edf5eb"/>
+<g fill="none" stroke="white">
+  <path d="M-28 563Q218 452 420 481Q540 478 649 541L865 675M413 662L434 397M839 499L683 602" stroke-width="23"/>
+  <path d="M138 665Q176 549 421 550" stroke-width="16"/>
+</g>
+<!-- 출구에서 병원까지 실제로 건너는 두 구간만 표시 -->
+<g fill="white" id="crossings">
+  <g transform="translate(433 345)">
+    <path d="M-20 0h40v6h-40zM-20 10h40v6h-40zM-20 20h40v6h-40zM-20 30h40v6h-40zM-20 40h40v6h-40z"/>
+  </g>
+  <g transform="translate(373 294) rotate(-22)">
+    <path d="M-20 0h40v-6h-40zM-20-10h40v-6h-40zM-20-20h40v-6h-40zM-20-30h40v-6h-40zM-20-40h40v-6h-40zM-20-50h40v-6h-40zM-20-60h40v-6h-40zM-20-70h40v-6h-40z"/>
+  </g>
+</g>
+<path d="M613 508 Q542 480 449 480 Q423 480 426 453 L433 397 V320
+  Q433 314 424 312 L383 302 Q376 300 373 294 L342 218 310 230 302 219"
+  fill="none" stroke="#102449" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#route-arrow" transform="translate(528.25 485.67) rotate(188.62)"/>
+<use href="#route-arrow" transform="translate(433 368) rotate(-90)"/>
+<use href="#route-arrow" transform="translate(358.5 258) rotate(-112.1)"/>
+<g font-size="22" fill="#575757">
+  <text transform="translate(181 333) rotate(-22)">선부광장로</text>
+  <text transform="translate(452 100) rotate(3)">정<tspan x="0" dy="25">지</tspan><tspan x="0" dy="25">로</tspan></text>
+  <text x="632" y="448">CU</text>
+  <text x="306" y="529">운동장</text>
+</g>
+<g fill="#4a4a4a" font-size="22">
+  <text x="598" y="56">신안골드리치</text>
+  <circle cx="598" cy="70" r="3.5"/>
+  <text x="743" y="59">신협</text>
+  <circle cx="743" cy="71" r="3.5"/>
+</g>
+<use href="#tower" transform="translate(602 179) scale(1 1.15)"/>
+<use href="#tower" transform="translate(743 142) scale(.92 .68)"/>
+<use href="#tower" transform="translate(779 320) scale(.94 1.25)"/>
+<use href="#tower" transform="translate(677 266) scale(.78 .62)"/>
+<use href="#tower" transform="translate(54 265) scale(.87 .74)"/>
+<use href="#tree" x="79" y="93"/>
+<use href="#tree" x="665" y="164"/>
+<use href="#tree" x="271" y="606"/>
+<use href="#tree" x="120" y="495"/>
+<!-- 세이브시티: 오른쪽 외벽과 간판에 같은 기울기를 적용 -->
+<g stroke-linejoin="round">
+  <path d="M174 262 324 208 336 214 186 268Z" fill="url(#shade)"/>
+  <g transform="matrix(1 .5 0 1 114 78)">
+    <rect width="60" height="154" fill="#e8e8e8" stroke="#102449" stroke-width="2.6"/>
+    <use href="#windows" x="4" y="11" fill="url(#light)"/>
+    <use href="#row" x="4" y="103" fill="url(#light)"/>
+    <use href="#row" x="4" y="126" fill="url(#light)"/>
+    <path d="M2 143h56v9H2z" fill="#c9cdcf"/>
+  </g>
+  <g transform="matrix(1 -.36 0 1 174 108)">
+    <rect width="150" height="154" fill="#fafafa" stroke="#102449" stroke-width="2.6"/>
+    <rect x="4" y="5" width="142" height="59" rx="3" fill="#102449"/>
+    <g fill="white" font-weight="bold">
+      <text x="75" y="31" font-size="24">선부신의손</text>
+      <text x="75" y="54" font-size="18">세이브시티 4층</text>
+    </g>
+    <g transform="translate(8 71) scale(1.18 .84)" fill="url(#dark)">
+      <use href="#windows"/>
+      <use href="#row" x="61"/>
+      <use href="#row" x="61" y="23"/>
+      <path d="M61 46h8v13h-8zM72 46h8v13h-8zM61 69h8v13h-8zM72 69h8v13h-8z"/>
+    </g>
+    <path d="M2 144h103v8H2zM145 144h3v8h-3z" fill="#c9cdcf"/>
+    <!-- 출입구와 문턱 -->
+    <path d="M106 154H144L149 160H111Z" fill="#b2bec9" stroke="#8293a3" stroke-width=".8"/>
+    <rect x="107" y="111" width="36" height="43" fill="#193656"/>
+    <rect x="110" y="114" width="30" height="38" fill="url(#light)"/>
+    <path d="M125 114V152" stroke="#e4eff6" stroke-width="1.7"/>
+    <path d="M122 132v7m6-7v7" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M104 107h41v5h-41Z" fill="#102449"/>
+  </g>
+  <path d="M114 78 264 24 324 54 174 108Z" fill="white" stroke="#102449" stroke-width="2.6"/>
+  <path d="M126 79 264 30 312 53 174 102Z" fill="#eeedeb"/>
+  <use href="#vent" transform="translate(236 53) scale(1.6)"/>
+</g>
+<!-- 역명과 출구 -->
+<g transform="translate(704 537)" filter="url(#shadow)">
+  <circle r="84" fill="white"/>
+  <path d="M-84 0a84 84 0 0 1 168 0" stroke="#ffb300" stroke-width="10" fill="none"/>
+  <path d="M-84 0a84 84 0 0 0 168 0" stroke="#102449" stroke-width="10" fill="none"/>
+  <text y="-24" font-size="21" font-weight="bold" fill="#102449">서해선</text>
+  <text y="24" font-size="36" font-weight="bold" fill="#333">선부역</text>
+  <rect x="-110" y="-48" width="38" height="38" rx="8" fill="white" stroke="#102449" stroke-width="5"/>
+  <text x="-91" y="-19" font-weight="bold" font-size="27" fill="#333">1</text>
+</g>
+</svg>
+
+

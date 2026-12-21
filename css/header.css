@@ -1,0 +1,410 @@
+#site-header-root {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+}
+
+.site-header {
+  --header-line: #ccd6e4;
+  --header-navy: #102449;
+  --header-ink: #425775;
+  --header-strong: var(--color-primary-dark);
+  position: relative;
+  background: #fff;
+}
+
+.site-header.is-over-dark {
+  --header-ink: #fff;
+  --header-strong: #fff;
+  background: transparent;
+}
+
+.site-header.is-over-dark .main-nav-link {
+  text-shadow: 0 1px 5px rgba(16, 36, 73, 0.6);
+}
+
+.site-header .header-inner {
+  width: 100%;
+  max-width: none;
+  height: var(--header-height);
+  padding-right: 20px;
+  padding-left: 20px;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+}
+
+.site-header .brand {
+  margin: 0;
+  font-size: 0;
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+}
+
+.site-header .brand a {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.header-logo {
+  width: 100%;
+  height: auto;
+  transition: opacity 0.2s ease;
+}
+
+/* 밝은 배경용과 어두운 배경용을 겹쳐 두고 투명도로만 전환한다. */
+.header-logo--on-dark {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.site-header.is-over-dark .header-logo--on-light {
+  opacity: 0;
+}
+
+.site-header.is-over-dark .header-logo--on-dark {
+  opacity: 1;
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+.main-nav {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--header-ink);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.main-nav-list,
+.sub-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav-list {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.main-nav-item {
+  position: relative;
+  min-width: 0;
+}
+
+.main-nav-link {
+  min-height: var(--header-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  white-space: normal;
+  word-break: keep-all;
+  transition: color 0.2s ease;
+}
+
+.main-nav-item.has-children>.main-nav-link::after {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  margin-left: 8px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  content: "";
+  opacity: 0.55;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+.main-nav-item.is-active>.main-nav-link,
+.main-nav-item.is-submenu-open>.main-nav-link,
+.main-nav-link:hover {
+  color: var(--header-strong);
+}
+
+.main-nav-item.is-submenu-open>.main-nav-link::after {
+  transform: rotate(225deg) translate(-1px, -1px);
+}
+
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  outline: 2px solid var(--header-navy);
+  outline-offset: -2px;
+}
+
+.sub-nav-panel {
+  position: absolute;
+  top: calc(100% - 8px);
+  left: 50%;
+  min-width: 248px;
+  max-width: calc(100vw - 40px);
+  padding: 14px;
+  border: 1px solid rgba(16, 36, 73, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 24px 60px rgba(16, 36, 73, 0.13);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 14px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  visibility: hidden;
+}
+
+.sub-nav-panel::before {
+  position: absolute;
+  top: -14px;
+  right: 0;
+  left: 0;
+  height: 14px;
+  content: "";
+}
+
+.main-nav-item.is-submenu-open>.sub-nav-panel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  visibility: visible;
+}
+
+.sub-nav-list {
+  display: grid;
+  gap: 2px;
+}
+
+.sub-nav-link {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border-radius: 4px;
+  color: #425775;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.sub-nav-panel--justify .sub-nav-list {
+  grid-template-columns: 1fr max-content 1fr;
+}
+
+.sub-nav-panel--justify .sub-nav-list>li,
+.sub-nav-panel--justify .sub-nav-link {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.sub-nav-label {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sub-nav-link:hover,
+.sub-nav-link.is-active {
+  color: var(--color-on-dark);
+  background: var(--color-primary-dark);
+}
+
+/* Keep this breakpoint in sync with Header.js. */
+@media (max-width: 1000px) {
+  :root {
+    --header-height: 100px;
+  }
+
+  .site-header,
+  .site-header.is-over-dark {
+    --header-ink: #425775;
+    --header-strong: var(--color-primary-dark);
+    background: #fff;
+  }
+
+  /* 이 폭에서는 헤더가 항상 흰 배경이므로 반전 로고를 쓰지 않는다. */
+  .site-header.is-over-dark .header-logo--on-light {
+    opacity: 1;
+  }
+
+  .site-header.is-over-dark .header-logo--on-dark {
+    opacity: 0;
+  }
+
+  .site-header .header-inner {
+    grid-template-columns: minmax(0, 1fr) 42px;
+    gap: 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .header-logo {
+    width: 200px;
+    max-width: 100%;
+  }
+
+  .mobile-menu-toggle {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    color: var(--header-ink);
+  }
+
+  .mobile-menu-toggle span {
+    width: 16px;
+    height: 1px;
+    display: block;
+    background: currentColor;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .site-header.is-mobile-menu-open .mobile-menu-toggle span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .site-header.is-mobile-menu-open .mobile-menu-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .site-header.is-mobile-menu-open .mobile-menu-toggle span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .main-nav {
+    --header-ink: #425775;
+    --header-strong: var(--color-primary-dark);
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    grid-column: 1 / -1;
+    width: 100%;
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    margin-top: 0;
+    padding: 0 14px 12px;
+    background: #ffffff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .site-header.is-mobile-menu-open .main-nav {
+    display: block;
+  }
+
+  .main-nav-list {
+    display: block;
+    width: 100%;
+    border-top: 1px solid var(--header-line);
+  }
+
+  .main-nav-item {
+    border-bottom: 1px solid var(--header-line);
+  }
+
+  .main-nav-link {
+    position: relative;
+    width: 100%;
+    min-height: 50px;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 30px;
+    font-size: 18px;
+    line-height: 1.5;
+    white-space: normal;
+    word-break: keep-all;
+  }
+
+  .main-nav-item.has-children>.main-nav-link::after {
+    position: absolute;
+    right: 12px;
+    margin-left: 0;
+  }
+
+  .site-header.is-over-dark .main-nav-link {
+    text-shadow: none;
+  }
+
+  .sub-nav-panel,
+  .main-nav-item.is-submenu-open>.sub-nav-panel {
+    position: static;
+    min-width: 0;
+    max-width: none;
+    padding: 4px 8px 12px;
+    border: 0;
+    border-radius: 0;
+    background: #ffffff;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+  }
+
+  .sub-nav-panel::before {
+    display: none;
+  }
+
+  .sub-nav-link {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 17px;
+    line-height: 1.5;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .sub-nav-panel--justify .sub-nav-list {
+    grid-template-columns: none;
+  }
+
+  .sub-nav-panel--justify .sub-nav-list>li {
+    display: block;
+  }
+
+  .sub-nav-panel--justify .sub-nav-link {
+    display: flex;
+  }
+
+  .sub-nav-label {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .site-header *,
+  .site-header *::after {
+    transition: none;
+  }
+}
