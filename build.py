@@ -86,6 +86,11 @@ s=s.replace('class="pain-system-kicker"', 'class="eyebrow eyebrow--section eyebr
 s=re.sub(r'    <section [^>]*id="pain-system".*?</section>',lambda _: Path('partials/programs.html').read_text(encoding='utf8').rstrip(),s,flags=re.S)
 s=s.replace('href="#facility-track" class="view-more-btn"', 'href="sub/spaces.html" class="view-more-btn"')
 s=s.replace('5가지의','5가지').replace('특수치료실','도수치료실')
+# The homepage previews show details of each space. The gallery uses wide views.
+for i, room in enumerate(('waiting', 'consultation', 'ultrasound', 'iv', 'physical-therapy', 'manual-therapy')):
+    s = s.replace(f'img/temporary/{room}-room-v1.webp', f'img/features/rooms-{i}.webp')
+s = s.replace('img/temporary/precision-care-v1.webp', 'img/features/banner-2.webp')
+s = re.sub(r'(src="img/features/(?:rooms-\d|banner-2)\.webp"[^>]*?)width="\d+"\s+height="\d+"', r'\1width="1440" height="960"', s)
 write('index.html',s)
 h=read('js/components/Header.js').replace('brandLetter: true,','')
 h=re.sub(r'(?m)^ *\{ href: "special\.html",.*\n', '', h)

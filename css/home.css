@@ -396,3 +396,18 @@ body, body * { font-weight: 400 !important; }
     background:linear-gradient(180deg,transparent 30%,rgba(16,36,73,.68) 66%,var(--condition-navy) 98%);
   }
 }
+
+/* Hero photos are supplied by the page, including the mobile layout. */
+.subpage-main .sub-hero { background: #102449; }
+.pain-system-section,
+.condition-editorial-page .condition-philosophy {
+  background: radial-gradient(ellipse at 85% 110%, #22456c, transparent 60%),
+              linear-gradient(110deg, #0c1e3d, #142f56);
+}
+.condition-treatment-card .condition-treatment-heading,
+.sub-feature-card.is-keypoint.injection-program-card {
+  background-image: radial-gradient(ellipse at var(--glow-x, 95%) 110%, #33547a, transparent 72%),
+                    linear-gradient(135deg, #102449, #193759);
+}
+.condition-treatment-card:nth-child(2), .injection-program-card:nth-child(2) { --glow-x: 50%; }
+.condition-treatment-card:nth-child(3) { --glow-x: 5%; }

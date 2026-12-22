@@ -14,7 +14,7 @@
     selected.setAttribute('aria-pressed', 'false');
     selected = card;
     card.setAttribute('aria-pressed', 'true');
-    detail.querySelector('img').src = card.querySelector('img').src;
+    detail.querySelector('img').src = card.dataset.image;
     detail.querySelector('h3').textContent = card.dataset.title;
     detail.querySelector('strong').textContent = card.dataset.subtitle;
     detail.querySelector('p').textContent = card.dataset.desc;
