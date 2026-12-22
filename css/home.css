@@ -76,10 +76,9 @@ body, body * { font-weight: 400 !important; }
   content:""; position:absolute; z-index:-1; width:22vw; aspect-ratio:1;
   top:-9vw; left:-13vw; border:2.2vw solid #f5f7fa; border-radius:50%;
 }
-.clinic-welcome figure { margin:0; position:absolute; inset:0 0 0 34%; z-index:-1; }
+.clinic-welcome figure { margin:0; position:absolute; inset:0 0 0 44%; z-index:-1; background:linear-gradient(90deg,white,#eef4fa 60%,#dae6f1); }
 .clinic-welcome img {
-  width:100%; height:100%; object-fit:cover; object-position:57% top;
-  mask-image:linear-gradient(90deg,transparent 0%,#0002 12%,#000 43%);
+  width:100%; height:100%; object-fit:contain; object-position:center bottom;
 }
 .welcome-copy { margin-left:max(10vw, (100vw - 1440px)/2); text-align:left; }
 /* Shared section labels */
@@ -134,7 +133,7 @@ body, body * { font-weight: 400 !important; }
 @media(max-width:850px) {
   .clinic-welcome { flex-direction:column; align-items:stretch; padding:0; }
   .clinic-welcome figure { position:relative; inset:auto; order:2; width:100%; height:clamp(310px,75vw,510px); }
-  .clinic-welcome img { mask-image:linear-gradient(180deg,transparent,#000 10%); }
+  .clinic-welcome figure { background:linear-gradient(white,#e4edf6); }
   .welcome-copy { margin:0; padding:60px 7% 22px; }
   #intro h2 { font-size:clamp(25px,7.4vw,39px); margin:15px 0 22px; }
   #intro p { font-size:clamp(13px,3.78vw,17px); word-break:keep-all; }
@@ -146,7 +145,7 @@ body, body * { font-weight: 400 !important; }
 #staff-title { margin:10px 0 0; font-size:clamp(32px,3vw,56px); letter-spacing:-.05em; text-align:left; color:inherit; }
 .staff-profile { display:grid; grid-template-columns:54% 46%; align-items:center; }
 .staff-profile figure { position:relative; margin:0; }
-.staff-profile img { width:min(74%,510px); height:auto; margin:auto; mask-image:linear-gradient(black 86%,transparent); }
+.staff-profile img { width:min(90%,540px); height:auto; margin:auto; mask-image:linear-gradient(black 86%,transparent); }
 .staff-message { max-width: min(92%,480px); padding:36px 0; word-break:keep-all; }
 .staff-message h3 { margin:0 0 28px; font-size:clamp(28px,2.5vw,44px); letter-spacing:-.05em; }
 .staff-message small { font-size:17px; letter-spacing:-.03em; }
@@ -159,7 +158,7 @@ body, body * { font-weight: 400 !important; }
 @media(max-width:850px) {
  .staff-inner {width:86%}
  .staff-profile {display:block}
- .staff-profile img {width:min(76%,335px)}
+ .staff-profile img {width:min(90%,360px)}
  #staff::before {inset:12% 0 45%;mask-image:none}
  .staff-message {margin:auto; text-align:center; padding:22px 0 54px; max-width:440px}
  .staff-message h3 {margin-bottom:16px}
