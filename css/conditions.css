@@ -429,6 +429,10 @@
     --treatment-hero: url('../img/heroes/shockwave-natural-v1.webp');
 }
 
+.condition-treatment-card[data-related="autonomic"] {
+    --treatment-hero: url('../img/heroes/autonomic-natural-v1.webp');
+}
+
 .condition-treatment-heading>span {
     display: block;
     color: #ccd6e4;

@@ -36,14 +36,13 @@ def normalize_eyebrows(css):
     css=re.sub(r'(?m)^[^{}\n]*'+legacy+r'[^{}\n]*,\n', '', css)
     return re.sub(r'(?m)^[^{}\n]*'+legacy+r'[^{}\n]*\{[^{}]*\}\n\n?', '', css)
 
-for file in ['common','header','style','revision','subpage','conditions','subpage-motion']:
+for file in ['common','header','style','revision','subpage','conditions','subpage-motion','equipment']:
     path='css/'+file+'.css'
     s=re.sub(r'#([a-fA-F0-9]{6})\b',lambda m:tone(*bytes.fromhex(m[1])),read(path))
     s=re.sub(r'(rgba?\()(\d+),\s*(\d+),\s*(\d+)',rgba,s)
     s=s.replace('Ygitongchan/4.webp','temporary/waiting-room-v1.webp').replace('doctor-main02-no-logo-v1.png','heroes/doctor-natural-v1.webp').replace('logo_back.png','logo.png')
     s=s.replace('Ygitongchan/10.webp','temporary/waiting-room-v1.webp').replace('doc-main-no-logo-v1.png','heroes/doctor-natural-v1.webp')
-    s=re.sub(r'(?m)^\.(?:related-links a|condition-treatment-card)[^\n]*autonomic[^\n]*\{\n[^}]*\}\n\n?|^\.snepi-program \{[^}]*\}\n\n?', '', s)
-    s=re.sub(r'\[href="(injection|manual-therapy|shockwave|location|doctor)\.html"\]', r'[data-related="\1"]', s)
+    s=re.sub(r'\[href="(injection|manual-therapy|shockwave|autonomic|location|doctor)\.html"\]', r'[data-related="\1"]', s)
     write(path,normalize_eyebrows(s))
 write('js/layout.js',read('js/layout.js'))
 home=read('js/main.js')
@@ -84,6 +83,9 @@ s = re.sub(r'    <section class="clinic-section".*?</section>',lambda _: clinics
 s = s.replace('</body>', '  <script src="js/clinics.js"></script>\n</body>')
 s=s.replace('class="clinic-kicker"', 'class="eyebrow eyebrow--section" lang="en"')
 s=s.replace('class="pain-system-kicker"', 'class="eyebrow eyebrow--section eyebrow--yellow" lang="en"')
+s=re.sub(r'    <section [^>]*id="pain-system".*?</section>',lambda _: Path('partials/programs.html').read_text(encoding='utf8').rstrip(),s,flags=re.S)
+s=s.replace('href="#facility-track" class="view-more-btn"', 'href="sub/spaces.html" class="view-more-btn"')
+s=s.replace('5가지의','5가지').replace('특수치료실','도수치료실')
 write('index.html',s)
 h=read('js/components/Header.js').replace('brandLetter: true,','')
 h=re.sub(r'(?m)^ *\{ href: "special\.html",.*\n', '', h)
@@ -91,14 +93,15 @@ h=h.replace('logo_wide_reversed.png','logo_wide.png').replace('index.html`, "ari
 h=re.sub(r'(?m)^ +\{ href: [^\n]*reservation: true \},\n','',h)
 h=h.replace('기능까지 살피는 진료','중점 진료').replace('통증을 회복으로 이끄는 치료','진료 프로그램').replace('찬란한 일상을 위한 진료환경','진료 환경')
 h=re.sub(r'    \{ href: "community.html".*?\n','',h)
-h=re.sub(r'(?m)^ +\{ href: "(?:neuralgia|autonomic)\.html".*\n','',h)
+h=h.replace('    { href: "location.html",', '    { href: "columns.html", label: "건강칼럼" },\n    { href: "location.html",')
+h=re.sub(r'(?m)^ +\{ href: "neuralgia\.html".*\n','',h)
+h=h.replace('자율신경 주사치료(SNEPI)','자율신경회복주사(SNEPI)')
 h=h.replace('const navHref = (item) => item.external ? item.href : `${subPrefix}${item.href}`;','''const navHref = ({href}) => {
     const page = href.split(".")[0];
-    const ids = {about:"intro", doctor:"staff",values:"principles",
-      equipment:"facility",spaces:"facility",location:"hours"};
+    const ids = {about:"intro", doctor:"staff",values:"principles"};
     const home = isSubPage ? "../index.html" : "";
     if (ids[page]) return home + "#" + ids[page];
-    return ["injection","shockwave","manual-therapy","recovery-iv"].includes(page) ? home + "#pain-system" : home + "#clinics";
+    return page === "neck-shoulder" ? home + "#clinics" : subPrefix + href;
   };''')
 h=h.replace("href: navHref(child),", 'href: item.justifyChildren && item.href === "neck-shoulder.html" ? subPrefix + child.href : navHref(child),')
 write('js/components/Header.js',h)
@@ -140,4 +143,6 @@ f=f[:start]+'''        const href = item.href || (item.id === "top" ? "#top" : "
           onClick: href === "#" ? event => event.preventDefault() : undefined,
         },
 '''+f[end:]
+f=f.replace('href: "#footer-call-title"', 'href: call')
+f=f.replace('      h(Visit),','      document.getElementById("visit-root") ? ReactDOM.createPortal(h(Visit), document.getElementById("visit-root")) : h(Visit),')
 write('js/components/Footer.js',f)

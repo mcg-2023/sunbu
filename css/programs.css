@@ -1,0 +1,22 @@
+.subpage-main .sub-hero .eyebrow {margin-bottom:18px}
+.subpage-main .sub-care-detail > .sub-disease-section:first-child {margin-top:0}
+.subpage-main .sub-hero h2 {word-break:keep-all}
+.subpage-main .sub-section-heading .eyebrow {display:block;margin:0 0 15px}
+.subpage-main .sub-care-detail > .sub-disease-section {max-width:1120px;margin-inline:auto}
+.subpage-main .sub-feature-card.injection-program-card {min-height:240px;justify-content:center}
+.program-note {padding:30px;margin-top:28px;background:#f3f6fa;border-left:4px solid var(--yellow);color:var(--navy);word-break:keep-all}
+.program-note p {margin:12px 0;line-height:1.8}
+.program-note a {display:inline-block;text-decoration:underline;text-underline-offset:5px}
+.location-departments {padding:64px 5%;text-align:center;background:white;color:var(--navy);word-break:keep-all}
+.location-departments h2 {font-size:clamp(26px,2.4vw,38px);margin:0 0 16px}
+.location-departments p:last-child {font-size:clamp(16px,1.5vw,21px);line-height:1.85}
+#visit-root .visit-info dd {color:white}
+#visit-root .visit-info dt {color:var(--yellow)}
+@media(min-width:921px) and (min-height:761px) {
+  .subpage-main .sub-section > .inner {max-width:min(1200px,calc(100% - 264px))}
+}
+@media(max-width:768px) {
+  .subpage-main .sub-hero-inner h2 {font-size:clamp(26px,7vw,38px) !important}
+  .subpage-main .sub-hero-desc {word-break:keep-all}
+  .program-note {padding:22px}
+}

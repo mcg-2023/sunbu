@@ -36,6 +36,7 @@
         { href: "injection.html", label: "주사치료" },
         { href: "shockwave.html", label: "체외충격파" },
         { href: "manual-therapy.html", label: "도수치료" },
+        { href: "autonomic.html", label: "자율신경회복주사(SNEPI)" },
         { href: "recovery-iv.html", label: "기능회복 수액" },
       ],
     },
@@ -47,6 +48,7 @@
         { href: "spaces.html", label: "공간 둘러보기" },
       ],
     },
+    { href: "columns.html", label: "건강칼럼" },
     { href: "location.html", label: "진료 안내 & 오시는 길" },
   ];
 
@@ -58,11 +60,10 @@
   const isActive = (item) => itemPages(item).some(href => href.split("#")[0] === currentPage);
   const navHref = ({href}) => {
     const page = href.split(".")[0];
-    const ids = {about:"intro", doctor:"staff",values:"principles",
-      equipment:"facility",spaces:"facility",location:"hours"};
+    const ids = {about:"intro", doctor:"staff",values:"principles"};
     const home = isSubPage ? "../index.html" : "";
     if (ids[page]) return home + "#" + ids[page];
-    return ["injection","shockwave","manual-therapy","recovery-iv"].includes(page) ? home + "#pain-system" : home + "#clinics";
+    return page === "neck-shoulder" ? home + "#clinics" : subPrefix + href;
   };
   const findHero = () => document.querySelector("main > .hero, main > .sub-hero");
 

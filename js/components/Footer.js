@@ -9,6 +9,8 @@
 
   const address = "경기도 안산시 단원구 선부광장로 23, 4층 401호 일부(선부동, 세이브시티)";
   const mapQuery = encodeURIComponent(address.split(",")[0]);
+  const phone = "031-401-8282";
+  const call = "tel:" + phone.replaceAll("-", "");
   function Visit() {
     const [interactive, setInteractive] = React.useState(false);
     return h("section", {id:"hours", "aria-labelledby":"visit-title"},
@@ -27,12 +29,20 @@
             interactive ? "약도 보기" : "지도 보기")
         ),
         h("div", {className:"visit-info"},
-          h("h2", {id:"visit-title"}, "편안하게", h("br"), "내원하실 수 있도록", h("br"), "안내합니다."),
+          h("h2", {id:"visit-title"}, "진료시간 및 오시는 길"),
+          h("a", {id:"footer-call-title", href:call, className:"visit-phone"}, phone),
           h("dl", null,
-            h("div", null, h("dt", null, "주소"), h("dd", null, address)),
-            h("div", null, h("dt", null, "지하철"), h("dd", null, "서해선 선부역 1번 출구에서", h("br"), "도보 2분 거리")),
-            h("div", null, h("dt", {id:"footer-call-title"}, "전화상담"), h("dd", null, "")),
-            h("div", null, h("dt", null, "진료시간"), h("dd", null, ""))
+            h("div", null, h("dt", null, "평일"), h("dd", null, "09:00 ~ 19:00")),
+            h("div", null, h("dt", null, "토요일"), h("dd", null, "09:00 ~ 14:00 · 점심시간 없이 진료")),
+            h("div", null, h("dt", null, "점심시간"), h("dd", null, "13:00 ~ 14:00 (평일)")),
+            h("div", null, h("dt", null, "접수 마감"), h("dd", null, "진료 종료 30분 전")),
+            h("div", null, h("dt", null, "휴진"), h("dd", null, "일요일 · 공휴일"))
+          ),
+          h("dl", null,
+            h("div", null, h("dt", null, "주소"), h("dd", null, "경기도 안산시 단원구 선부광장로 23, 4층 401호", h("br"), "다이소 안산선부점 건물 4층")),
+            h("div", null, h("dt", null, "지하철"), h("dd", null, "서해선 선부역 1번 출구에서 도보 4분")),
+            h("div", null, h("dt", null, "버스"), h("dd", null, "주공10단지건너편 정류장 하차", h("br"), "20-1, 21, 34, 62, 70A, 77, 98, 101, 125, 501A, 511, N70A, 320")),
+            h("div", null, h("dt", null, "주차"), h("dd", null, "본원 주차 또는 인근 주차장 안내·지원"))
           )
         )
       )
@@ -43,7 +53,7 @@
     return h(
       "footer",
       { className: "site-footer" },
-      h(Visit),
+      document.getElementById("visit-root") ? ReactDOM.createPortal(h(Visit), document.getElementById("visit-root")) : h(Visit),
       h(
         "div",
         { className: "footer-business" },
@@ -116,7 +126,7 @@
 
     const items = [
       { id: "reservation", label: "네이버 예약", icon: "naver_reservation_icon-1.png", href: quickLinkUrls.place, external: true },
-      { id: "phone", label: "전화 문의", icon: "phone-color.svg", href: "#footer-call-title" },
+      { id: "phone", label: "전화 문의", icon: "phone-color.svg", href: call },
       { id: "location", label: "오시는길", icon: "map-pin-color.svg", href: "#hours" },
       { id: "kakao", label: "카카오톡 상담", icon: "free-icon-kakao-talk-2111466.png", href: quickLinkUrls.kakao, external: true },
       { id: "blog", label: "네이버 블로그", icon: "blog.png", href: quickLinkUrls.blog, external: true },

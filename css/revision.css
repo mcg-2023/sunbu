@@ -616,6 +616,10 @@ body:is([data-page="about"], [data-page="special"], [data-page="doctor"], [data-
   --related-image: url('../img/heroes/spine-joint-natural-v1.webp');
 }
 
+.related-links a[href^="special.html#autonomic"] {
+  --related-image: url('../img/heroes/autonomic-natural-v1.webp');
+}
+
 .related-links a[data-related="doctor"] {
   --related-image: url('../img/heroes/doctor-natural-v1.webp');
 }
@@ -812,6 +816,11 @@ body[data-page="values"] .sub-image-frame.sub-wide-photo {
   padding: 24px 18px;
   place-items: center;
   word-break: keep-all;
+}
+
+.snepi-program {
+  height: auto;
+  margin-top: 56px;
 }
 
 .space-gallery {
@@ -1209,6 +1218,10 @@ body[data-page="values"] .sub-image-frame.sub-wide-photo {
 
 .related-links a[data-related="shockwave"] {
   --related-image: url('../img/heroes/shockwave-natural-v1.webp');
+}
+
+.related-links a[data-related="autonomic"] {
+  --related-image: url('../img/heroes/autonomic-natural-v1.webp');
 }
 
 .related-links.related-links-slider {
