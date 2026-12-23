@@ -60,7 +60,7 @@ head="""<!doctype html>
 """+''.join(f'  <link rel="stylesheet" href="{path}.css">\n' for path in ['css/reset','css/common','css/header','vendor/aos/aos','css/style','css/revision','css/home','css/director'])+'</head>\n'
 s=head+'<body id="top">'+read('index.html').split('<body>')[1].split('  <script src="js/popup.js')[0]+'</body>\n</html>\n'
 s=s.replace('js/main.js','js/home.js').replace('?v=20261103-parking2','')
-for a,b in zip(['care-v2','assessment-v1','movement-v1'],['heroes/values-natural-v1','temporary/precision-care-v1','temporary/consultation-care-v1']):
+for a,b in zip(['care-v2','assessment-v1','movement-v1'],['heroes/values-natural-v1','home-hero/shoulder-assessment','temporary/consultation-care-v1']):
     s=s.replace('home-hero/'+a,b)
 for i,f in zip([10,22,23,26,24,25],['waiting-room','consultation-room','ultrasound-room','iv-room','physical-therapy-room','manual-therapy-room']):
     s=s.replace(f'Ygitongchan/{i}.webp',f'temporary/{f}-v1.webp')
@@ -89,8 +89,7 @@ s=s.replace('5가지의','5가지').replace('특수치료실','도수치료실')
 # The homepage previews show details of each space. The gallery uses wide views.
 for i, room in enumerate(('waiting', 'consultation', 'ultrasound', 'iv', 'physical-therapy', 'manual-therapy')):
     s = s.replace(f'img/temporary/{room}-room-v1.webp', f'img/features/rooms-{i}.webp')
-s = s.replace('img/temporary/precision-care-v1.webp', 'img/features/banner-2.webp')
-s = re.sub(r'(src="img/features/(?:rooms-\d|banner-2)\.webp"[^>]*?)width="\d+"\s+height="\d+"', r'\1width="1440" height="960"', s)
+s = re.sub(r'(src="img/features/rooms-\d\.webp"[^>]*?)width="\d+"\s+height="\d+"', r'\1width="1440" height="960"', s)
 write('index.html',s)
 h=read('js/components/Header.js').replace('brandLetter: true,','')
 h=re.sub(r'(?m)^ *\{ href: "special\.html",.*\n', '', h)

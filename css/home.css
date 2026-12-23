@@ -183,9 +183,37 @@ body, body * { font-weight: 400 !important; }
 #hours, #spine {scroll-margin-top:var(--header-height)}
 .pain-system-details a {text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8596ac}
 .pain-system-details a:hover {text-decoration-color:var(--yellow)}
-.visit-info dl div { display:grid; grid-template-columns:4em 1fr; gap:10px; font-size:clamp(14px,1.04vw,17px); line-height:1.65; }
+.visit-info dl div { text-align:left; display:grid; grid-template-columns:4em 1fr; gap:10px; font-size:clamp(14px,1.04vw,17px); line-height:1.65; }
 .visit-info dt { color:var(--yellow); }
 .visit-info dd { margin:0; }
+.visit-info small { display:inline-block; margin-left:.6em; color:#d4dfef; font-size:.87em; }
+.visit-address { text-align:left; margin-top:22px; padding-top:20px; border-top:1px solid #ffffff38; }
+.visit-address h3 { font-size:16px; color:var(--yellow); margin:0 0 6px; }
+.visit-address p, .travel-item p { margin:0; font-size:clamp(14px,1.04vw,17px); line-height:1.65; letter-spacing:-.025em; }
+.visit-address p { color:white; }
+.visit-address p+p { color:#d4dfef; }
+.visit-travel { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid #e2e8ef; padding:32px 0; }
+.travel-item { display:flex; gap:14px; padding:0 clamp(18px,2.4vw,44px); color:var(--navy); text-align:left; word-break:keep-all; }
+.travel-item + .travel-item { border-left:1px solid #dce3eb; }
+.travel-item svg { width:28px; height:28px; flex:none; }
+.travel-item h3 { margin:0 0 6px; color:var(--navy); font-size:19px; line-height:28px; }
+.travel-item p { color:#42536b; }
+.travel-item summary { display:flex; align-items:center; gap:8px; cursor:pointer; width:fit-content; font-size:14px; padding:7px 0; color:var(--navy); }
+.travel-item summary::-webkit-details-marker { display:none; }
+.travel-item summary::after { content:"+"; background:var(--yellow); border-radius:50%; width:17px; line-height:17px; text-align:center; }
+.travel-item details[open] summary::after { content:"−"; }
+.travel-item details p { font-variant-numeric:tabular-nums; }
+@media(max-width:920px) {
+  .visit-travel { grid-template-columns:1fr; padding:6px 8%; }
+  .travel-item { padding:20px 0; }
+  .travel-item + .travel-item { border-left:none; border-top:1px solid #e2e8ef; }
+  .travel-item h3 { font-size:17px; margin-bottom:3px; }
+  .travel-item svg { width:24px; }
+}
+@media(max-width:1190px) {
+  .visit-info small { display:block; margin:0; }
+}
+
 @media(min-width:921px) and (min-height:761px) {
   .visit-layout { width:min(calc(100% - 286px),1440px); grid-template-columns:63% 37%; }
 }
