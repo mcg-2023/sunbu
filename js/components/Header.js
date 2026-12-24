@@ -63,7 +63,7 @@
     const ids = {about:"intro", doctor:"staff",values:"principles"};
     const home = isSubPage ? "../index.html" : "";
     if (ids[page]) return home + "#" + ids[page];
-    return page === "neck-shoulder" ? home + "#clinics" : subPrefix + href;
+    return subPrefix + href;
   };
   const findHero = () => document.querySelector("main > .hero, main > .sub-hero");
 
@@ -256,27 +256,26 @@
                   ].filter(Boolean).join(" "),
                 },
                 h(
-                  isCompact && item.children ? "button" : "a",
+                  "a",
                   {
                     id: `site-nav-trigger-${index}`,
-                    type: isCompact && item.children ? "button" : undefined,
-                    href: isCompact && item.children ? undefined : navHref(item),
-                    className: item.reservation ? "main-nav-link reservation-link" : "main-nav-link",
-                    target: item.external ? "_blank" : undefined,
-                    rel: item.external ? "noopener noreferrer" : undefined,
-                    "data-naver-reservation": item.reservation ? "" : undefined,
-                    "data-track-event": item.reservation ? "네이버 예약 클릭" : undefined,
-                    "aria-controls": item.children ? `site-sub-nav-${index}` : undefined,
-                    "aria-expanded": item.children ? openSubmenu === index : undefined,
+                    href: navHref(item.children?.[0] ?? item),
+                    className: "main-nav-link",
+                    "aria-controls": !isCompact && item.children ? `site-sub-nav-${index}` : undefined,
+                    "aria-expanded": !isCompact && item.children ? openSubmenu === index : undefined,
                     "aria-current": !item.children && isCurrent(item.href) ? "page" : undefined,
-                    onClick: isCompact && item.children
-                      ? () => setOpenSubmenu((open) => open === index ? null : index)
-                      : closeMenus,
+                    onClick: closeMenus,
                   },
-                  item.brandLetter
-                    ? h("span", null, h("span", { className: "nav-brand-letter" }, item.label[0]), item.label.slice(1))
-                    : item.label
+                  item.label
                 ),
+                isCompact && item.children && h("button", {
+                  type: "button",
+                  className: "submenu-toggle",
+                  "aria-label": item.label + " 하위 메뉴",
+                  "aria-controls": `site-sub-nav-${index}`,
+                  "aria-expanded": openSubmenu === index,
+                  onClick: () => setOpenSubmenu(open => open === index ? null : index),
+                }, openSubmenu === index ? "−" : "+"),
                 item.children &&
                   h(
                     "div",
@@ -295,7 +294,7 @@
                           h(
                             "a",
                             {
-                              href: item.justifyChildren && item.href === "neck-shoulder.html" ? subPrefix + child.href : navHref(child),
+                              href: navHref(child),
                               className: isCurrent(child.href) ? "sub-nav-link is-active" : "sub-nav-link",
                               "aria-current": isCurrent(child.href) ? "page" : undefined,
                               "aria-label": item.justifyChildren ? child.label : undefined,

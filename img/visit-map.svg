@@ -64,7 +64,7 @@
   L505 305 Q461 281 444 238Z" fill="#fff"/>
 <path d="M0 475 Q420 312 840 488 V640H0Z" fill="#edf5eb"/>
 <g fill="none" stroke="white">
-  <path d="M-28 563Q218 452 420 481Q540 478 649 541L865 675M413 662L434 397M839 499L683 602" stroke-width="23"/>
+  <path d="M-28 563Q218 452 420 481Q540 478 649 541L865 675M420 662V481M839 499L683 602" stroke-width="23"/>
   <path d="M138 665Q176 549 421 550" stroke-width="16"/>
 </g>
 <!-- 출구에서 병원까지 실제로 건너는 두 구간만 표시 -->
@@ -76,17 +76,17 @@
     <path d="M-20 0h40v-6h-40zM-20-10h40v-6h-40zM-20-20h40v-6h-40zM-20-30h40v-6h-40zM-20-40h40v-6h-40zM-20-50h40v-6h-40zM-20-60h40v-6h-40zM-20-70h40v-6h-40z"/>
   </g>
 </g>
-<path d="M613 508 Q542 480 449 480 Q423 480 426 453 L433 397 V320
-  Q433 314 424 312 L383 302 Q376 300 373 294 L342 218 310 230 302 219"
-  fill="none" stroke="#102449" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-<use href="#route-arrow" transform="translate(528.25 485.67) rotate(188.62)"/>
+<path d="M610 464 V446 Q610 434 598 434 H445 Q433 434 433 422 V317 Q433 307 423 307
+  H385 Q378 307 375.5 300.5 L340 213 300 227"
+  fill="none" stroke="#102449" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#route-arrow" transform="translate(522 434) rotate(180)"/>
 <use href="#route-arrow" transform="translate(433 368) rotate(-90)"/>
-<use href="#route-arrow" transform="translate(358.5 258) rotate(-112.1)"/>
+<use href="#route-arrow" transform="translate(358.24 258) rotate(-112.1)"/>
 <g font-size="22" fill="#575757">
   <text transform="translate(181 333) rotate(-22)">선부광장로</text>
   <text transform="translate(452 100) rotate(3)">정<tspan x="0" dy="25">지</tspan><tspan x="0" dy="25">로</tspan></text>
-  <text x="632" y="448">CU</text>
-  <text x="306" y="529">운동장</text>
+  <text x="553" y="470">CU</text>
+  <text x="232" y="548">선부광장</text>
 </g>
 <g fill="#4a4a4a" font-size="22">
   <text x="598" y="56">신안골드리치</text>
@@ -139,16 +139,18 @@
   <path d="M126 79 264 30 312 53 174 102Z" fill="#eeedeb"/>
   <use href="#vent" transform="translate(236 53) scale(1.6)"/>
 </g>
-<!-- 역명과 출구 -->
-<g transform="translate(704 537)" filter="url(#shadow)">
-  <circle r="84" fill="white"/>
-  <path d="M-84 0a84 84 0 0 1 168 0" stroke="#ffb300" stroke-width="10" fill="none"/>
-  <path d="M-84 0a84 84 0 0 0 168 0" stroke="#102449" stroke-width="10" fill="none"/>
-  <text y="-24" font-size="21" font-weight="bold" fill="#102449">서해선</text>
-  <text y="24" font-size="36" font-weight="bold" fill="#333">선부역</text>
-  <rect x="-110" y="-48" width="38" height="38" rx="8" fill="white" stroke="#102449" stroke-width="5"/>
-  <text x="-91" y="-19" font-weight="bold" font-size="27" fill="#333">1</text>
+<!-- 선부역에서 오른쪽으로 갈라지는 1번 출구 연결 통로 -->
+<path d="M420 549 H599 Q610 549 610 538 V471" fill="none" stroke="#8597ae" stroke-width="12"/>
+<g transform="translate(420 549)" filter="url(#shadow)">
+  <circle r="73" fill="white"/>
+  <path d="M-73 0a73 73 0 0 1 146 0" stroke="#ffb300" stroke-width="9" fill="none"/>
+  <path d="M-73 0a73 73 0 0 0 146 0" stroke="#102449" stroke-width="9" fill="none"/>
+  <text y="-18" font-size="21" font-weight="bold" fill="#102449">서해선</text>
+  <text y="25" font-size="35" font-weight="bold" fill="#102449">선부역</text>
+</g>
+<g transform="translate(610 474)" font-weight="bold" fill="#102449">
+  <rect x="-22" y="-22" width="44" height="44" rx="8" fill="#ffd337" stroke="#102449" stroke-width="4"/>
+  <text y="10" font-size="30">1</text>
+  <text x="68" y="8" font-size="23">번 출구</text>
 </g>
 </svg>
-
-

@@ -105,9 +105,32 @@ h=h.replace('const navHref = (item) => item.external ? item.href : `${subPrefix}
     const ids = {about:"intro", doctor:"staff",values:"principles"};
     const home = isSubPage ? "../index.html" : "";
     if (ids[page]) return home + "#" + ids[page];
-    return page === "neck-shoulder" ? home + "#clinics" : subPrefix + href;
+    return subPrefix + href;
   };''')
-h=h.replace("href: navHref(child),", 'href: item.justifyChildren && item.href === "neck-shoulder.html" ? subPrefix + child.href : navHref(child),')
+# Use the first submenu destination for the label on every screen.
+start=h.index('                  isCompact && item.children ? "button" : "a",')
+end=h.index('                item.children &&',start)
+h=h[:start]+'''                  "a",
+                  {
+                    id: `site-nav-trigger-${index}`,
+                    href: navHref(item.children?.[0] ?? item),
+                    className: "main-nav-link",
+                    "aria-controls": !isCompact && item.children ? `site-sub-nav-${index}` : undefined,
+                    "aria-expanded": !isCompact && item.children ? openSubmenu === index : undefined,
+                    "aria-current": !item.children && isCurrent(item.href) ? "page" : undefined,
+                    onClick: closeMenus,
+                  },
+                  item.label
+                ),
+                isCompact && item.children && h("button", {
+                  type: "button",
+                  className: "submenu-toggle",
+                  "aria-label": item.label + " 하위 메뉴",
+                  "aria-controls": `site-sub-nav-${index}`,
+                  "aria-expanded": openSubmenu === index,
+                  onClick: () => setOpenSubmenu(open => open === index ? null : index),
+                }, openSubmenu === index ? "−" : "+"),
+'''+h[end:]
 write('js/components/Header.js',h)
 lines=read('js/components/Footer.js').splitlines(True)
 def part(a,b):return ''.join(lines[a-1:b])

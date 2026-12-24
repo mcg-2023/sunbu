@@ -19,21 +19,45 @@
     );
   }
   function Visit() {
-    const [interactive, setInteractive] = React.useState(false);
+    const [mapIndex, setMapIndex] = React.useState(0);
+    const [loadGoogle, setLoadGoogle] = React.useState(false);
+    function selectMap(index) {
+      if (index === 1) setLoadGoogle(true);
+      setMapIndex(index);
+    }
+    function changeMap(event) {
+      const next = {ArrowLeft:1-mapIndex, ArrowRight:1-mapIndex, Home:0, End:1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      selectMap(next);
+      event.currentTarget.children[next].focus();
+    }
     return h("section", {id:"hours", "aria-labelledby":"visit-title"},
       h("div", {className:"visit-layout"},
         h("div", {className:"visit-map"},
-          interactive ? h("div", {className:"visit-google"},
-            h("iframe", {
-              className:"footer-map-frame", title:"선부신의손마취통증의학과의원 구글 지도",
-              src:`https://www.google.com/maps?q=${mapQuery}&hl=ko&z=17&output=embed`,
-              referrerPolicy:"strict-origin-when-cross-origin", allowFullScreen:true
-            }),
-            h("div", {className:"map-clinic-name"}, "선부신의손마취통증의학과의원")
-          ) : h("img", {src:rootPrefix+"img/visit-map.svg", width:840, height:640,
-            alt:"서해선 선부역 1번 출구에서 CU 옆 광장 길을 따라 횡단보도를 건너 왼쪽 선부광장로 23 세이브시티 4층까지의 약도"}),
-          h("button", {type:"button", onClick:()=>setInteractive(!interactive)},
-            interactive ? "약도 보기" : "지도 보기")
+          h("div", {className:"map-tabs", role:"tablist", "aria-label":"지도 선택", onKeyDown:changeMap},
+            ["약도 보기", "지도 보기"].map((label, i) =>
+              h("button", {
+                key:i, id:"map-tab-"+i, type:"button", role:"tab",
+                "aria-selected":mapIndex === i, "aria-controls":"map-panel-"+i,
+                tabIndex:mapIndex === i ? 0 : -1, onClick:()=>selectMap(i)
+              }, label)
+            )
+          ),
+          h("div", {className:"map-viewport"},
+            h("div", {id:"map-panel-0", role:"tabpanel", "aria-labelledby":"map-tab-0", hidden:mapIndex !== 0, tabIndex:0},
+              h("img", {src:rootPrefix+"img/visit-map.svg", width:840, height:640,
+                alt:"서해선 선부역 1번 출구에서 CU 옆 광장 길을 따라 횡단보도를 건너 왼쪽 선부광장로 23 세이브시티 4층까지의 약도"})
+            ),
+            h("div", {id:"map-panel-1", role:"tabpanel", "aria-labelledby":"map-tab-1", hidden:mapIndex !== 1, className:"visit-google"},
+              loadGoogle && h("iframe", {
+                className:"footer-map-frame", title:"선부신의손마취통증의학과의원 구글 지도",
+                src:`https://www.google.com/maps?q=${mapQuery}&hl=ko&z=17&output=embed`,
+                referrerPolicy:"strict-origin-when-cross-origin", allowFullScreen:true
+              }),
+              h("div", {className:"map-clinic-name"}, "선부신의손마취통증의학과의원")
+            )
+          )
         ),
         h("div", {className:"visit-info"},
           h("h2", {id:"visit-title"}, "진료시간 및 오시는 길"),
@@ -41,13 +65,15 @@
           h("dl", null,
             h("div", null, h("dt", null, "평일"), h("dd", null, "09:00 ~ 19:00")),
             h("div", null, h("dt", null, "토요일"), h("dd", null, "09:00 ~ 14:00", h("small", null, "점심시간 없이 진료"))),
-            h("div", null, h("dt", null, "점심시간"), h("dd", null, "13:00 ~ 14:00 (평일)")),
-            h("div", null, h("dt", null, "접수 마감"), h("dd", null, "진료 종료 30분 전")),
-            h("div", null, h("dt", null, "휴진"), h("dd", null, "일요일 · 공휴일"))
+            h("div", null, h("dt", null, "점심시간"), h("dd", null, "13:00 ~ 14:00"))
+          ),
+          h("div", {className:"visit-notices"},
+            h("p", null, "※ 진료 종료 30분전 접수 마감"),
+            h("p", null, "※ 일요일 · 공휴일은 휴진입니다.")
           ),
           h("div", {className:"visit-address"},
             h("h3", null, "병원 주소"),
-            h("p", null, "경기도 안산시 단원구 선부광장로 23, 4층 401호"),
+            h("p", null, "경기도 안산시 단원구 선부광장로 23, 세이브시티 4층 401호"),
             h("p", null, "다이소 안산선부점 건물 4층")
           )
         ),
