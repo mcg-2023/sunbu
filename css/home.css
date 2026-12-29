@@ -488,3 +488,31 @@ body, body * { font-weight: 400 !important; }
 }
 .condition-treatment-card:nth-child(2), .injection-program-card:nth-child(2) { --glow-x: 50%; }
 .condition-treatment-card:nth-child(3) { --glow-x: 5%; }
+
+.clinic-policies { display:flex; align-items:center; justify-self:end; }
+.policy-trigger { padding:12px 0; background:none; border:0; color:white; font-size:16px; white-space:nowrap; cursor:pointer; }
+.policy-trigger ~ .policy-trigger { margin-left:18px; padding-left:18px; background:linear-gradient(#ffffff55,#ffffff55) left center / 1px 14px no-repeat; }
+.policy-trigger:hover, .policy-trigger:focus-visible { color:var(--yellow); }
+html:has(.clinic-policy[open]) { overflow:hidden; }
+.clinic-policy {
+  position:fixed; inset:0; margin:auto; padding:0; border:none; border-radius:18px;
+  width:min(560px,92vw); max-height:85dvh; text-align:left; white-space:normal;
+  color:var(--navy); background:white; box-shadow:0 20px 70px #07173440;
+}
+.clinic-policy[open] { display:flex; flex-direction:column; }
+.clinic-policy::backdrop { background:rgba(6,20,45,.6); }
+.policy-heading { display:flex; align-items:center; justify-content:space-between; padding:14px 20px 14px 6%; background:var(--navy); }
+.policy-heading h2 { margin:0; color:white; font-size:23px; letter-spacing:-.04em; }
+.policy-heading button { color:white; background:none; border:0; width:44px; height:44px; font-size:32px; cursor:pointer; }
+.policy-heading button:hover { color:var(--yellow); }
+.policy-content { overflow-y:auto; overscroll-behavior:contain; padding:26px 6% 32px; word-break:keep-all; overflow-wrap:anywhere; }
+.policy-content h3 { font-size:19px; color:var(--navy); margin:0 0 12px; }
+.policy-content ul { list-style:disc; padding-left:1.2em; margin:0; }
+.policy-content li, .policy-content p { margin:0; color:#405069; font-size:16px; line-height:1.7; }
+.policy-content li+li, .policy-content p+p { margin-top:10px; }
+.policy-content li::marker { color:#59769a; }
+.policy-content ul+h3 { margin-top:24px; padding-top:20px; border-top:1px solid #dce4ed; }
+.policy-call, .policy-source { display:block; margin-top:20px; color:var(--navy); text-align:center; }
+.policy-call { background:var(--yellow); padding:14px; border-radius:8px; font-size:17px; }
+.policy-source { font-size:14px; line-height:1.6; text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:1100px) { .clinic-policies { justify-self:center; } }

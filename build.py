@@ -137,14 +137,15 @@ def part(a,b):return ''.join(lines[a-1:b])
 visit = Path('partials/visit.js').read_text(encoding='utf-8-sig')
 f=part(1,9)+'''  const address = "경기도 안산시 단원구 선부광장로 23, 4층 401호 일부(선부동, 세이브시티)";
   const mapQuery = encodeURIComponent(address.split(",")[0]);
-''' +visit+part(523,523)+part(528,530)+'''      h(Visit),
+''' +visit+Path('partials/policies.js').read_text(encoding='utf8')+part(523,523)+part(528,530)+'''      h(Visit),
 '''+part(588,601)+'''            h("dl", {className:"business-details"},
               [["상호","선부신의손마취통증의학과의원"],["대표자","박애란"],
                ["사업자번호","640-08-03913"],["병원주소",address]].map(([label,value]) =>
                 h("div",{key:label},h("dt",null,label),h("dd",null,value)))
             )
 
-          )
+          ),
+          h(FooterPolicies)
         )
       )
     );
