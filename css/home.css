@@ -104,6 +104,12 @@ body, body * { font-weight: 400 !important; }
   .hero-doctor .hero-copy .hero-headline { font-size:clamp(21px,6.65vw,42px); }
   .hero-doctor .hero-copy .hero-message { font-size:clamp(13px,3.8vw,20px); margin:16px auto 0; }
 }
+@media(max-width:800px) and (max-height:700px) and (orientation:portrait) {
+  .hero .hero-controls { padding-bottom:6px; }
+  .hero .hero-controls-inner { gap:5px; padding-right:48px; }
+  .hero .hero-dots { gap:0; margin:0; }
+  .hero .hero-dot:not(.is-active) { width:22px; }
+}
 /* 히어로 아래 병원 소개 */
 .clinic-welcome {
   position:relative; isolation:isolate; overflow:hidden; display:flex; justify-content:flex-start;
