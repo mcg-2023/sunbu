@@ -49,7 +49,6 @@
       ],
     },
     { href: "columns.html", label: "건강칼럼" },
-    { href: "location.html", label: "진료 안내 & 오시는 길" },
   ];
 
   const currentPage = window.location.pathname.split("/").pop() || "index.html";

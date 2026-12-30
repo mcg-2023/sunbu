@@ -97,7 +97,7 @@ h=h.replace('logo_wide_reversed.png','logo_wide.png').replace('index.html`, "ari
 h=re.sub(r'(?m)^ +\{ href: [^\n]*reservation: true \},\n','',h)
 h=h.replace('기능까지 살피는 진료','중점 진료').replace('통증을 회복으로 이끄는 치료','진료 프로그램').replace('찬란한 일상을 위한 진료환경','진료 환경')
 h=re.sub(r'    \{ href: "community.html".*?\n','',h)
-h=h.replace('    { href: "location.html",', '    { href: "columns.html", label: "건강칼럼" },\n    { href: "location.html",')
+h=re.sub(r'(?m)^    \{ href: "location\.html",.*$', '    { href: "columns.html", label: "건강칼럼" },', h)
 h=re.sub(r'(?m)^ +\{ href: "neuralgia\.html".*\n','',h)
 h=h.replace('자율신경 주사치료(SNEPI)','자율신경회복주사(SNEPI)')
 h=h.replace('const navHref = (item) => item.external ? item.href : `${subPrefix}${item.href}`;','''const navHref = ({href}) => {
