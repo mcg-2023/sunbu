@@ -72,6 +72,38 @@ body, body * { font-weight: 400 !important; }
   .map-clinic-name { position:static; grid-row:1; width:100%; padding:0 0 12px; text-align:center; }
 }
 
+.hero-doctor .hero-media {
+  background:radial-gradient(ellipse at 77% 68%,#91afc6 0%,#436583 31%,#183657 61%,#102449 90%);
+}
+.hero-doctor .hero-media::before {
+  content:""; position:absolute; left:73%; top:67%; width:47vw; aspect-ratio:1;
+  transform:translate(-50%,-50%); border:1px solid #fff5; border-radius:50%;
+  box-shadow:0 0 0 3vw #ffffff08,0 0 0 7vw #ffffff06;
+}
+.hero-doctor .hero-media img {
+  position:absolute; top:11%; left:73%; transform:translateX(-50%);
+  width:54%; max-width:none; height:119%; object-fit:contain; object-position:center top;
+}
+.hero-doctor .hero-backdrop { background:linear-gradient(0deg,#10244999,transparent 18%); }
+.hero-doctor .hero-copy { padding-left:5%; }
+.hero-doctor .hero-copy .hero-headline {
+  max-width:none; font-size:clamp(28px,3.28vw,62px); letter-spacing:-.055em;
+}
+.hero-doctor .hero-headline span { font-size:.64em; letter-spacing:-.035em; margin-bottom:.55em; }
+.hero-doctor .hero-headline strong { color:var(--yellow); }
+.hero-doctor .hero-copy .hero-message { font-size:clamp(16px,1.35vw,23px); letter-spacing:-.025em; }
+@media(max-width:1100px) and (orientation:landscape) {
+  .hero-doctor .hero-media img { top:max(14%,var(--header-height)); height:100%; left:73%; }
+}
+@media(max-width:800px) and (orientation:portrait) {
+  .hero-doctor .hero-media { background:radial-gradient(ellipse at 50% 88%,#91afc6,#274c70 48%,#102449 85%); }
+  .hero-doctor .hero-media::before { left:50%; width:88vw; top:83%; }
+  .hero-doctor .hero-media img { top:max(35%,185px); left:50%; width:122%; height:84%; }
+  .hero-doctor .hero-backdrop { align-items:flex-start; padding-top:clamp(28px,8svh,84px); }
+  .hero-doctor .hero-copy { padding:0; text-align:center; }
+  .hero-doctor .hero-copy .hero-headline { font-size:clamp(21px,6.65vw,42px); }
+  .hero-doctor .hero-copy .hero-message { font-size:clamp(13px,3.8vw,20px); margin:16px auto 0; }
+}
 /* 히어로 아래 병원 소개 */
 .clinic-welcome {
   position:relative; isolation:isolate; overflow:hidden; display:flex; justify-content:flex-start;
@@ -150,8 +182,14 @@ body, body * { font-weight: 400 !important; }
 .staff-inner { width:min(80%,1440px); margin:auto; }
 #staff-title { margin:10px 0 0; font-size:clamp(32px,3vw,56px); letter-spacing:-.05em; text-align:left; color:inherit; }
 .staff-profile { display:grid; grid-template-columns:54% 46%; align-items:center; }
-.staff-profile figure { position:relative; margin:0; }
-.staff-profile img { width:min(90%,540px); height:auto; margin:auto; mask-image:linear-gradient(black 86%,transparent); }
+.staff-profile figure {
+  position:relative; width:min(100%,700px); aspect-ratio:1/1.1; margin:auto;
+  overflow:hidden; mask-image:linear-gradient(black 88%,transparent);
+}
+.staff-profile img {
+  position:absolute; width:112%; max-width:none; height:auto; left:50%; top:-7%;
+  transform:translateX(-52%);
+}
 .staff-message { max-width: min(92%,480px); padding:36px 0; word-break:keep-all; }
 .staff-message h3 { margin:0 0 28px; font-size:clamp(28px,2.5vw,44px); letter-spacing:-.05em; }
 .staff-message small { font-size:17px; letter-spacing:-.03em; }
@@ -164,7 +202,7 @@ body, body * { font-weight: 400 !important; }
 @media(max-width:850px) {
  .staff-inner {width:86%}
  .staff-profile {display:block}
- .staff-profile img {width:min(90%,360px)}
+ .staff-profile figure {width:min(100%,440px); margin-top:18px}
  #staff::before {inset:12% 0 45%;mask-image:none}
  .staff-message {margin:auto; text-align:center; padding:22px 0 54px; max-width:440px}
  .staff-message h3 {margin-bottom:16px}

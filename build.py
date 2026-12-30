@@ -60,6 +60,13 @@ head="""<!doctype html>
 """+''.join(f'  <link rel="stylesheet" href="{path}.css">\n' for path in ['css/reset','css/common','css/header','vendor/aos/aos','css/style','css/revision','css/home','css/director'])+'</head>\n'
 s=head+'<body id="top">'+read('index.html').split('<body>')[1].split('  <script src="js/popup.js')[0]+'</body>\n</html>\n'
 s=s.replace('js/main.js','js/home.js').replace('?v=20261103-parking2','')
+# Prepend the doctor introduction and renumber the original slides.
+first_slide = Path('partials/hero-doctor.html').read_text(encoding='utf8').rstrip()
+s = s.replace('class="hero-slide is-active"', 'class="hero-slide"', 1)
+s = s.replace('fetchpriority="high" decoding="async"', 'decoding="async"', 1)
+s = re.sub(r'aria-label="(\d+) / 4"', lambda m: f'aria-label="{int(m[1])+1} / 5"', s)
+start = s.index('      <article class="hero-slide"')
+s = s[:start] + first_slide + '\n\n' + s[start:]
 for a,b in zip(['care-v2','assessment-v1','movement-v1'],['heroes/values-natural-v1','home-hero/shoulder-assessment','temporary/consultation-care-v1']):
     s=s.replace('home-hero/'+a,b)
 for i,f in zip([10,22,23,26,24,25],['waiting-room','consultation-room','ultrasound-room','iv-room','physical-therapy-room','manual-therapy-room']):
