@@ -280,9 +280,8 @@ body, body * { font-weight: 400 !important; }
 
 
 
-/* 화면 오른쪽 중앙 퀵메뉴 */
+/* 퀵메뉴: PC 오른쪽 중앙, 모바일 오른쪽 하단 */
 .quick-links {
-  top:50%; bottom:auto; transform:translateY(-50%);
   width:88px; border:0; border-radius:8px;
   box-shadow:0 5px 22px rgba(16,36,73,.15);
 }
