@@ -198,6 +198,37 @@ body, body * { font-weight: 400 !important; }
   .credential-card li { font-size:15px; }
 }
 
+.staff-broadcast { grid-column:1/-1; }
+.staff-broadcast h3 { margin-bottom:22px; }
+.staff-broadcast h3::before { content:""; display:inline-block; width:5px; height:.9em; margin-right:.48em; background:var(--yellow); vertical-align:-.04em; }
+.broadcast-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.6vw,26px); margin-bottom:26px; }
+.broadcast-gallery figure { margin:0; border-radius:18px; overflow:hidden; background:var(--navy); }
+.broadcast-gallery img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.broadcast-gallery figcaption { padding:16px 7% 20px; font-size:clamp(18px,1.5vw,25px); color:white; letter-spacing:-.03em; line-height:1.4; }
+.broadcast-gallery figcaption span { display:block; font-size:14px; line-height:1.5; color:var(--yellow); margin-bottom:4px; letter-spacing:0; }
+.staff-broadcast small { font-size:13px; letter-spacing:0; white-space:nowrap; color:#50647d; }
+.broadcast-gallery small { color:#d5e3f6; font-size:14px; }
+.broadcast-gallery .broadcast-other { display:block; margin-top:6px; font-size:13px; white-space:normal; overflow-wrap:anywhere; }
+@media(max-width:960px) {
+  .broadcast-gallery { grid-template-columns:1fr; gap:16px; margin-bottom:20px; }
+  .broadcast-gallery figcaption { padding:12px 6% 15px; }
+}
+.staff-broadcast ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 24px; }
+.staff-broadcast li {
+  align-items:center; background:#edf5fb; color:var(--navy);
+  padding:12px 6%; border-radius:32px; gap:0;
+}
+.staff-broadcast li span {
+  width:4.5em; margin-right:1em; border-right:1px solid #becfdf;
+  color:#235484; line-height:1.15;
+}
+@media(max-width:960px) {
+  .staff-broadcast ul { grid-template-columns:1fr; gap:8px; }
+  .staff-broadcast h3 { margin-bottom:16px; font-size:clamp(19px,5.8vw,23px); }
+  .staff-broadcast li { padding:10px 5%; }
+  .staff-broadcast li span { width:3.7em; margin-right:.7em; }
+}
+
 /* 진료시간과 오시는 길 */
 #hours { display:block; height:auto; padding:clamp(36px,5vw,84px) 0; background:#f2f4f7; }
 .visit-layout { width:min(94%,1440px); margin:auto; display:grid; grid-template-columns:65% 35%; border-radius:10px; overflow:hidden; background:white; }
