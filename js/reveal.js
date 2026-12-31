@@ -33,7 +33,6 @@
       if (element.closest('[data-aos],[hidden],[aria-hidden="true"],.condition-symptoms') ||
           !element.getClientRects().length) return;
       if (element.matches('.credential-card')) {
-        element.dataset.aosDuration = '1000';
         element.dataset.aos = element.matches(':first-child') ? 'fade-right' : 'fade-left';
       } else {
         element.dataset.aos = element.matches(photos) ? 'fade' : 'fade-up';
@@ -47,7 +46,7 @@
 
   register();
   AOS.init({
-    duration: 1300, easing: 'ease-in-out', offset: 0,
+    duration: 1000, easing: 'ease-in-out', offset: 0,
     once: false, mirror: false, disableMutationObserver: true,
   });
   document.documentElement.classList.add('aos-enabled');
