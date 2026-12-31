@@ -33,6 +33,7 @@
       if (element.closest('[data-aos],[hidden],[aria-hidden="true"],.condition-symptoms') ||
           !element.getClientRects().length) return;
       if (element.matches('.credential-card')) {
+        element.dataset.aosDuration = '1000';
         element.dataset.aos = element.matches(':first-child') ? 'fade-right' : 'fade-left';
       } else {
         element.dataset.aos = element.matches(photos) ? 'fade' : 'fade-up';
