@@ -7,8 +7,7 @@
 }
 .story-hero::before {display:none}
 .story-title {text-align:center;padding:36px 0 78px;color:white}
-.story-title h1 {display:flex;justify-content:center;gap:14px;align-items:center;font-size:clamp(16px,1.3vw,22px);color:white;margin:0 0 26px}
-.story-title h1::before,.story-title h1::after {content:"";width:38px;height:2px;background:var(--yellow)}
+.story-title h1 {font-size:clamp(16px,1.3vw,22px);color:white;margin:0 0 26px}
 .story-title blockquote {text-align:inherit;color:white;margin:0;font-size:clamp(28px,3.05vw,47px);line-height:1.5;letter-spacing:-.055em}
 .story-title em {font-style:normal;color:var(--yellow)}
 .story-portrait {
@@ -40,8 +39,7 @@
 }
 @media(max-width:760px) {
   .story-title {text-align:center;padding:12px 0 46px}
-  .story-title h1 {justify-content:center;margin-bottom:16px;font-size:15px}
-  .story-title h1::before,.story-title h1::after {width:18px}
+  .story-title h1 {margin-bottom:16px;font-size:15px}
   .story-title blockquote {font-size:clamp(19px,5.9vw,32px)}
   .story-letter {padding-top:108px}
   .story .story-copy p {font-size:16px;line-height:1.85}
