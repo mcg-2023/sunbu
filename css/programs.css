@@ -31,26 +31,22 @@
 }
 .injection-compare span:last-child {grid-column:3;font-size:1.12em;font-weight:600!important}
 .injection-compare small {display:block;margin-top:5px;font-size:.82em}
-.injection-compare span:last-child,.steroid-note strong {color:#b21958}
+.injection-compare span:last-child {color:#b21958}
 #shintong {scroll-margin-top:var(--header-height)}
 #shintong .injection-compare {max-width:1000px;margin-inline:auto}
-#shintong .injection-principle {max-width:790px;margin:clamp(36px,4vw,64px) auto 0;word-break:keep-all;text-wrap:balance}
+#shintong .injection-principle {max-width:790px;margin:clamp(36px,4vw,64px) auto 0;text-align:center;word-break:keep-all;text-wrap:balance}
 #shintong .injection-principle p {margin:0;text-align:center;color:#41536b;font-size:clamp(16px,1.32vw,20px);line-height:1.85}
-#shintong .injection-principle .injection-lead {color:var(--navy);font-size:clamp(18px,1.6vw,24px)}
 #shintong .injection-principle h2 {
   margin:8px 0 22px;text-align:center;color:var(--navy);font-weight:700!important;
   font-size:clamp(25px,3.2vw,48px)!important;line-height:1.3;letter-spacing:-.05em;
 }
 #shintong .injection-principle strong {white-space:nowrap;color:var(--navy);font-weight:700!important;background:linear-gradient(transparent 74%,#ffe78c 74% 96%,transparent 96%)}
-.steroid-note {max-width:1000px;margin:clamp(36px,4vw,64px) auto 0;padding:clamp(24px,4vw,56px);border-radius:20px;background:linear-gradient(115deg,#f7f9fe,#ffedf4);text-align:center;color:var(--navy);word-break:keep-all;text-wrap:balance}
-.steroid-note h3 {font-size:clamp(21px,2vw,32px);line-height:1.45;margin:0 0 18px}
-.steroid-note p {margin:8px auto;font-size:clamp(16px,1.25vw,19px);line-height:1.7;text-align:center}
-.steroid-note a {display:inline-block;margin-top:16px;padding:13px 22px;border-radius:30px;background:var(--navy);color:white;text-decoration:none;font-size:16px}
-#shintong-info {display:none;margin-top:28px;border-top:1px solid #10244926;padding-top:24px;scroll-margin-top:30vh}
+.injection-principle a {display:inline-block;margin-top:16px;padding:13px 22px;border-radius:30px;background:var(--navy);color:white;text-decoration:none;font-size:16px}
+#shintong-info {display:none;margin-top:28px;background:linear-gradient(115deg,#f7f9fe,#ffedf4);border-radius:20px;padding:28px 20px;scroll-margin-top:30vh}
 #shintong-info:target {display:block}
-#shintong-info h4 {margin:0;font-size:clamp(19px,1.55vw,24px)}
+#shintong-info h3 {margin:0 0 12px;font-size:clamp(19px,1.55vw,24px)}
 #shintong-link {scroll-margin-top:40vh}
-.steroid-note a:hover {background:#99214e}
+.injection-principle a:hover {background:#99214e}
 @media(max-width:960px) {
  .injection-compare figcaption {font-size:clamp(13px,3.8vw,19px);padding:15px 0}
 }
@@ -58,5 +54,5 @@
  .injection-compare figcaption {padding:10px 0}
 }
 @media(prefers-reduced-motion:no-preference) {
- .steroid-note a {transition:background .25s}
+ .injection-principle a {transition:background .25s}
 }
