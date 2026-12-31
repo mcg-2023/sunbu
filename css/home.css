@@ -414,7 +414,7 @@ body, body * { font-weight: 400 !important; }
   opacity:.23;
 }
 .portrait-badge {
-  position:absolute;top:clamp(16px,3vw,48px);left:3vw;z-index:-1;
+  position:absolute;top:clamp(16px,3vw,48px);right:3vw;z-index:-1;
   width:calc(var(--seal) * 1.24);height:auto;aspect-ratio:1;overflow:clip;
   opacity:.1;pointer-events:none;user-select:none;
 }
@@ -450,6 +450,7 @@ body, body * { font-weight: 400 !important; }
 .focus-detail strong {color:var(--yellow);font-size:clamp(17px,1.35vw,24px);letter-spacing:-.025em}
 #clinics .focus-detail p {margin:10px 0 0;max-width:630px;font-size:clamp(16px,1.1vw,20px);line-height:1.65;letter-spacing:-.025em;color:white}
 @media(min-width:921px) and (min-height:761px) {
+ .portrait-badge {right:118px}
  .focus-inner {width:min(calc(100% - 238px),1380px)}
 }
 @media(max-width:700px) {
