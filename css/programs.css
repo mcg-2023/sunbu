@@ -20,31 +20,33 @@
   .program-note {padding:22px}
 }
 
-.injection-compare {margin:0;width:100%;min-width:0;--comparison-columns:minmax(0,5fr) clamp(32px,5vw,76px) minmax(0,7fr)}
+.injection-compare {margin:0;width:100%;min-width:0;--pink-width:108%;--comparison-columns:minmax(0,1fr) max(10%,40px) minmax(0,1fr)}
 .injection-photos {position:relative;display:grid;grid-template-columns:var(--comparison-columns);align-items:center}
 .injection-photos img {
   display:block;width:100%;height:auto;
   mask-image:linear-gradient(to right,transparent,#000 4%,#000 93%,transparent),linear-gradient(transparent,#000 13%,#000 92%,transparent);
   mask-composite:intersect;
 }
-.injection-photos img:first-child {filter:brightness(1.055)}
-.injection-photos img:last-child {grid-column:3}
+.injection-photos img:first-child {width:calc(var(--pink-width) / 1.4);justify-self:end;filter:brightness(1.055)}
+.injection-photos img:last-child {grid-column:3;width:var(--pink-width);max-width:none}
 .injection-photos b {
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;
+  grid-column:2;justify-self:center;
   font:italic clamp(30px,5vw,72px)/1 Georgia,serif;color:var(--navy);
 }
 .injection-compare figcaption {
   display:grid;grid-template-columns:var(--comparison-columns);align-items:center;color:var(--navy);
   padding:20px 0;text-align:center;font-size:clamp(16px,1.3vw,23px);letter-spacing:-.04em;
 }
-.injection-compare span:last-child {grid-column:3;font-size:1.12em;font-weight:600!important}
+.injection-compare span:first-child {width:calc(var(--pink-width) / 1.4);justify-self:end}
+.injection-compare span:last-child {width:var(--pink-width);grid-column:3;font-size:1.12em;font-weight:600!important}
 .injection-compare small {display:block;margin-top:5px;font-size:.82em}
 .injection-compare span:last-child {color:#b21958}
 #shintong {scroll-margin-top:var(--header-height)}
 #shintong.sub-care-intro-section {background:linear-gradient(#efefef 0 40%,white 70%)!important}
 #shintong .injection-intro {width:94%;max-width:1340px}
-@media(min-width:921px) {
-  #shintong .injection-intro {width:min(90%,max(1000px,100% - 224px))}
+@media(min-width:921px) and (min-height:761px) {
+  #shintong .injection-intro {width:calc(100% - 224px)}
+  .injection-compare {--pink-width:100%}
 }
 @media(max-width:720px) {
   #shintong .injection-compare {width:calc(100vw - 8px);margin-inline:calc(50% - 50vw + 4px)}
@@ -59,6 +61,8 @@
 #shintong-info {margin-top:28px;background:linear-gradient(115deg,#f7f9fe,#ffedf4);border-radius:20px;padding:28px 20px;scroll-margin-top:30vh}
 #shintong-info h3 {margin:0 0 12px;font-size:clamp(19px,1.55vw,24px);font-weight:700!important}
 @media(max-width:960px) {
+ .injection-compare {--pink-width:100%}
+ .injection-compare span:first-child {width:85%}
  .injection-compare figcaption {font-size:clamp(13px,3.8vw,19px);padding:15px 0}
 }
 @media(max-width:720px) {

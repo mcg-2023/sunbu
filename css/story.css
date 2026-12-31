@@ -1,14 +1,9 @@
 .story {color:var(--navy);word-break:keep-all;letter-spacing:-.035em}
 .story-wrap {width:min(82%,1240px);margin:auto}
-.story .story-hero {
-  display:flex;align-items:center;
-  padding:calc(var(--header-height) + 48px) 0 0;
-  background:radial-gradient(ellipse at 50% 120%,#3b6289,transparent 62%),#102449;
-}
-.story-hero::before {display:none}
-.story-title {text-align:center;padding:36px 0 78px;color:white}
-.story-title h1 {color:white;margin:0;letter-spacing:-.035em}
-.story-title em {font-style:normal;color:var(--yellow)}
+.intro-hero::before {background:rgba(16,36,73,.8)}
+.intro-hero h2 {word-break:keep-all}
+.intro-hero em {font-style:normal;color:var(--yellow)}
+.intro-hero .sub-hero-inner {word-break:keep-all;text-wrap:balance}
 .story-portrait {
   position:relative;overflow:hidden;width:min(100%,490px);aspect-ratio:1/1.07;margin:32px auto 0;
   mask-image:linear-gradient(black 85%,transparent);
@@ -45,17 +40,15 @@
   .story-wrap {width:88%}
   .story-letter {display:block}
   .story-letter header {position:static;margin-bottom:32px}
-  .story .story-hero {padding-top:calc(var(--header-height) + 36px)}
 }
 @media(max-width:760px) {
-  .story-title {text-align:center;padding:12px 0 46px}
   .story-letter {padding-top:108px}
   .story .story-copy p {font-size:16px;line-height:1.85}
   .story .story-copy .story-sign {font-size:13px}
   .story-sign span {font-size:21px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .story-title,.story-portrait {animation:story-enter .3s ease-out both}
+  .story-portrait {animation:story-enter .3s ease-out both}
 
   @keyframes story-enter {from {opacity:0;transform:translateY(16px)}}
 }

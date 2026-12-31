@@ -1,23 +1,12 @@
 /* The promise page shares its copy with the homepage but reads without pinning. */
 #principles {
   background:#f3f7fb;
-  padding:0 0 clamp(72px,8vw,132px);
+  padding:clamp(72px,8vw,132px) 0;
 }
 .promise-layout {display:block;width:100%}
-.promise-intro {
-  position:relative;top:auto;isolation:isolate;text-align:center;
-  margin:0;padding:clamp(70px,7vw,110px) 8% clamp(130px,12vw,190px);
-  background:radial-gradient(ellipse at 50% 115%,#375c84,transparent 68%),var(--navy);
-}
-.promise-intro::before {
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:url(../img/staff-wave.svg) center / cover no-repeat;opacity:.23;
-}
-#principles #principles-title {text-align:center;margin:0 auto 26px;font-size:clamp(16px,1.3vw,22px)!important;font-weight:400!important;line-height:1.5;letter-spacing:-.035em;text-wrap:balance}
-#principles .promise-intro p {color:#fff;text-align:center;font-size:clamp(20px,2.6vw,42px)!important;font-weight:600;line-height:1.55;letter-spacing:-.045em;word-break:keep-all;text-wrap:balance}
 #principles .promise-list,.care-stage {width:min(78%,1140px);margin-inline:auto}
 #principles .promise-list {
-  position:relative;margin-top:clamp(-92px,-6vw,-54px);padding:0;border:0;
+  position:relative;margin-top:0;padding:0;border:0;
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;
 }
 #principles .promise-list li {
