@@ -23,14 +23,12 @@
 
     distance = track.getBoundingClientRect().width;
     if (!distance) return;
-    // Repeat whole sets so the last frame lines up with the first.
-    const sets = Math.ceil(viewport.clientWidth / distance);
-    for (let i = 0; i < sets; i++) {
-      for (const card of cards) {
-        const copy = card.cloneNode(true);
-        copy.setAttribute('aria-hidden', 'true');
-        track.append(copy);
-      }
+    // Cover just the visible width when the first card loops back in.
+    const count = Math.ceil(viewport.clientWidth * cards.length / distance);
+    for (let i = 0; i < count; i++) {
+      const copy = cards[i % cards.length].cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      track.append(copy);
     }
     motion = track.animate([
       { transform: 'translate3d(0,0,0)' },
