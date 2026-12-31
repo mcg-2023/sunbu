@@ -591,6 +591,7 @@ body, body * { font-weight: 400 !important; }
   .program-marquee-track span {font-size:min(7.5vw,84px)}
   .program-marquee-track span::after {display:none}
 }
+#pain-system {padding-bottom:clamp(112px,12vw,192px)}
 .pain-system-section,
 .condition-editorial-page .condition-philosophy {
   background: radial-gradient(ellipse at 85% 110%, #22456c, transparent 60%),
