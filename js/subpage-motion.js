@@ -58,6 +58,8 @@
   const strongMotion = ['about', 'special', 'doctor', 'values'].includes(document.body.dataset.page);
 
   const targetSelectors = [
+    '.injection-compare', '.injection-principle', '.equipment-gallery', '.location-departments',
+    '.condition-definition .inner', '.condition-section-lead', '.sub-disease-slider',
     '.sub-section-heading', '.sub-doctor-main',
     '.sub-editorial-split > *', '.sub-split > *', '.sub-care-intro-grid > *',
     '.sub-doctor-layout', '.equipment-intro-layout > *', '.equipment-features-layout > *',
@@ -128,7 +130,7 @@
 
   try {
     register();
-    window.AOS.init({ duration: 300, easing: 'ease-out-quad', offset: strongMotion ? 160 : 120, once: true, mirror: false, disableMutationObserver: true });
+    window.AOS.init({ duration: 300, easing: 'ease-out-quad', offset: 48, once: true, mirror: false, disableMutationObserver: true });
     document.documentElement.classList.add('aos-enabled');
   } catch {
     main.querySelectorAll('[data-subpage-reveal]').forEach(element => {

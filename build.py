@@ -101,6 +101,7 @@ s = re.sub(r'(src="img/features/rooms-\d\.webp"[^>]*?)width="\d+"\s+height="\d+"
 s = re.sub(r'    <section class="principles-section".*?</section>', lambda _: Path('partials/promises.html').read_text(encoding='utf8').strip('\n'), s, flags=re.S)
 s = s.replace('여의도기통찬의 마음', '선부신의손 마취통증의학과의 마음')
 s = s.replace('class="eyebrow eyebrow--section" lang="en">YEOUIDO GITONGCHAN<', 'class="eyebrow eyebrow--section eyebrow--brand" lang="en">Shin’s Hand Pain Clinic<')
+s = s.replace('</body>', '  <script defer src="js/reveal.js"></script>\n</body>')
 write('index.html',re.sub(r' data-aos-delay="[0-9]+"', '', s))
 
 # Reuse the story page shell and the same content blocks as the homepage.

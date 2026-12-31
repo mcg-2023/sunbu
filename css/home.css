@@ -700,12 +700,11 @@ html:has(.clinic-policy[open]) { overflow:hidden; }
   .promise-list li::after,.credential-card,.broadcast-track img,.sub-point-card {transition:transform .45s ease,box-shadow .45s ease,color .3s}
   .credential-card:hover,.sub-point-card:hover {transform:translateY(-5px);box-shadow:0 15px 35px #10244916}
   .broadcast-track figure:hover img {transform:scale(1.04)}
-  @supports (animation-timeline:view()) {
-    .staff-credentials .credential-card,.sub-feature-card {
-      animation:clinic-rise linear both; animation-timeline:view();animation-range:entry 0% entry 85%;
-    }
-    @keyframes clinic-rise {from {translate:0 24px} to {opacity:1;translate:0 0}}
-  }
+}
+
+main [data-aos="fade-up"]:not(.aos-animate) {transform:translateY(12px)}
+@media(prefers-reduced-motion:reduce) {
+  main [data-aos] {opacity:1!important;transform:none!important;transition:none!important}
 }
 
 /* Keep the floating control clear of the last lines and anchor targets. */
