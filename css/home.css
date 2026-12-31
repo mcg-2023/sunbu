@@ -23,6 +23,7 @@
 
 /* 메인 타이포그래피와 헤더 간격 */
 body, body * { font-weight: 400 !important; }
+.main-nav-link, .main-nav-link *, .sub-nav-link, .sub-nav-link * { font-weight: 700 !important; }
 :root { --header-height: 72px; }
 .site-header:not(.is-over-dark) { box-shadow: 0 4px 16px -4px rgba(16,36,73,.10); }
 @media (max-width:1000px) {
@@ -35,11 +36,11 @@ body, body * { font-weight: 400 !important; }
   :root { --header-height: clamp(88px, 7vw, 108px); }
   .site-header .header-inner {
     max-width: 1800px;
-    grid-template-columns: clamp(190px, 16vw, 275px) minmax(0, 1fr);
+    grid-template-columns: clamp(220px, 20vw, 340px) minmax(0, 1fr);
     padding-inline: clamp(28px, 4vw, 80px);
-    gap: clamp(50px, 7vw, 144px);
+    gap: clamp(24px, 4vw, 80px);
   }
-  .main-nav-list { justify-content: center; gap: clamp(32px, 4.3vw, 80px); }
+  .main-nav-list { justify-content: center; gap: clamp(18px, 2.7vw, 52px); }
   .main-nav-link { font-size: clamp(14px, 1.15vw, 20px); white-space: nowrap; }
 }
 .footer-map { margin-top: 40px; }

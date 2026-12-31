@@ -254,12 +254,12 @@
   .site-header .header-inner {
     grid-template-columns: minmax(0, 1fr) 42px;
     gap: 12px;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
 
   .header-logo {
-    width: 200px;
+    width: 245px;
     max-width: 100%;
   }
 

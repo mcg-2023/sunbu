@@ -8,7 +8,7 @@
   const navItems = [
     {
       href: "about.html",
-      label: "선부신의손 소개",
+      label: "선부신의손 이야기",
       children: [
         { href: "about.html", label: "선부신의손 스토리" },
         { href: "doctor.html", label: "선부신의손 의료진" },
@@ -17,7 +17,7 @@
     },
     {
       href: "neck-shoulder.html",
-      label: "중점 진료",
+      label: "신의손 중점진료",
       
       justifyChildren: true,
       children: [
@@ -30,7 +30,7 @@
     },
     {
       href: "injection.html",
-      label: "진료 프로그램",
+      label: "신의손 진료프로그램",
       
       children: [
         { href: "injection.html", label: "주사치료" },
@@ -41,14 +41,14 @@
       ],
     },
     {
-      href: "equipment.html#c-arm", label: "진료 환경", 
+      href: "equipment.html#c-arm", label: "신의손 둘러보기",
       children: [
         { href: "equipment.html#c-arm", label: "C-arm" },
         { href: "equipment.html#ultrasound", label: "초음파진단장치" },
         { href: "spaces.html", label: "공간 둘러보기" },
       ],
     },
-    { href: "columns.html", label: "건강칼럼" },
+    { href: "columns.html", label: "건강매거진" },
   ];
 
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
