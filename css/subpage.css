@@ -1730,7 +1730,8 @@ body[data-page="hours"] .footer-contact {
   line-height: 1.56 !important;
 }
 
-.sub-point-section {
+.subpage-content .sub-section.sub-point-section {
+  padding-bottom: clamp(36px, 4vw, 60px);
   background: #ffffff !important;
 }
 
@@ -1739,7 +1740,6 @@ body[data-page="hours"] .footer-contact {
 }
 
 .sub-point-card {
-  min-height: 330px;
   display: flex;
   flex-direction: column;
   padding: 32px;
@@ -2244,8 +2244,7 @@ body[data-page="hours"] .footer-contact {
   }
 
   .sub-vision-card,
-  .sub-value-card,
-  .sub-point-card {
+  .sub-value-card {
     min-height: 0;
   }
 
