@@ -11,19 +11,13 @@
 .story-title blockquote {text-align:inherit;color:white;margin:0;font-size:clamp(28px,3.05vw,47px);line-height:1.5;letter-spacing:-.055em}
 .story-title em {font-style:normal;color:var(--yellow)}
 .story-portrait {
-  position:relative;isolation:isolate;width:min(100%,360px,37vh);aspect-ratio:1/1.07;margin:0 auto 32px;
-  border-radius:50% 50% 0 0 / 44% 44% 0 0;
-  background:linear-gradient(135deg,#f0f5fa,#adc4d9);
+  position:relative;overflow:hidden;width:min(100%,490px);aspect-ratio:1/1.07;margin:0 auto 24px;
+  mask-image:linear-gradient(black 85%,transparent);
 }
-.story-portrait::before {
-  content:"";position:absolute;inset:-15px 15px 0 -15px;
-  border:2px solid #f3cc40;border-bottom:none;border-radius:inherit;z-index:-1;
+.story-portrait img {
+  position:absolute;top:-6%;left:-12%;width:112%;max-width:none;height:auto;
 }
-.story-crop {position:absolute;inset:0;overflow:hidden;border-radius:inherit}
-.story-crop img {
-  position:absolute;top:-21%;left:-20%;width:140%;max-width:none;height:auto;
-}
-.story-letter {display:grid;grid-template-columns:34% 1fr;gap:8%;align-items:start;padding:clamp(74px,8vw,130px) 0}
+.story-letter {display:grid;grid-template-columns:40% 1fr;gap:4%;align-items:start;padding:clamp(74px,8vw,130px) 0}
 .story-letter header {text-align:center;position:sticky;top:calc(var(--header-height) + 32px)}
 .story #letter-title {text-align:center;font-size:clamp(23px,2.15vw,35px);line-height:1.55;letter-spacing:-.06em;margin:18px 0 0;color:var(--navy)}
 .story #letter-title span {font-size:.78em;color:inherit;white-space:nowrap}
@@ -35,7 +29,6 @@
 @media(min-width:1001px) and (max-width:1280px) {
   .story-wrap {width:78%}
   .story #letter-title span {font-size:1.58vw}
-  .story-letter {grid-template-columns:36% 1fr;gap:6%}
 }
 @media(max-width:1000px) {
   .story-wrap {width:88%}
@@ -48,7 +41,6 @@
   .story-title h1 {justify-content:center;margin-bottom:16px;font-size:15px}
   .story-title h1::before,.story-title h1::after {width:18px}
   .story-title blockquote {font-size:clamp(19px,5.9vw,32px)}
-  .story-portrait {width:min(72%,290px)}
   .story-letter {padding:54px 0 70px}
   .story .story-copy p {font-size:16px;line-height:1.85}
   .story .story-copy .story-sign {font-size:13px}
@@ -60,7 +52,7 @@
   @keyframes story-enter {from {opacity:0;transform:translateY(16px)}}
 }
 
-@media(max-height:700px) {
+@media(max-height:850px) {
   .story-letter header {position:static}
 }
 .clinic-page {padding-top:var(--header-height)}
