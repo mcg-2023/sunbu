@@ -42,9 +42,14 @@
   font-size:clamp(25px,3.2vw,48px)!important;line-height:1.3;letter-spacing:-.05em;
 }
 #shintong .injection-principle strong {white-space:nowrap;color:var(--navy);font-weight:700!important;background:linear-gradient(transparent 74%,#ffe78c 74% 96%,transparent 96%)}
-.steroid-note {padding:clamp(24px,4vw,56px);border:none;border-radius:20px;background:linear-gradient(115deg,#f7f9fe,#ffedf4)}
-.steroid-note h3 {font-size:clamp(21px,2vw,32px);line-height:1.45}
-.steroid-note a {margin-top:12px;padding:13px 22px;border-radius:30px;background:var(--navy);color:white;text-decoration:none}
+.steroid-note {max-width:1000px;margin:clamp(36px,4vw,64px) auto 0;padding:clamp(24px,4vw,56px);border-radius:20px;background:linear-gradient(115deg,#f7f9fe,#ffedf4);text-align:center;color:var(--navy);word-break:keep-all;text-wrap:balance}
+.steroid-note h3 {font-size:clamp(21px,2vw,32px);line-height:1.45;margin:0 0 18px}
+.steroid-note p {margin:8px auto;font-size:clamp(16px,1.25vw,19px);line-height:1.7;text-align:center}
+.steroid-note a {display:inline-block;margin-top:16px;padding:13px 22px;border-radius:30px;background:var(--navy);color:white;text-decoration:none;font-size:16px}
+#shintong-info {display:none;margin-top:28px;border-top:1px solid #10244926;padding-top:24px;scroll-margin-top:30vh}
+#shintong-info:target {display:block}
+#shintong-info h4 {margin:0;font-size:clamp(19px,1.55vw,24px)}
+#shintong-link {scroll-margin-top:40vh}
 .steroid-note a:hover {background:#99214e}
 @media(max-width:960px) {
  .injection-compare figcaption {font-size:clamp(13px,3.8vw,19px);padding:15px 0}
