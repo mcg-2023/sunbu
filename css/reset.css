@@ -59,3 +59,12 @@ button {
 @media (max-width:720px) {
   html { --sub-hero-height:480px; --sub-hero-title:32px; }
 }
+
+html.aos-enabled [data-aos="fade-up"]:not(.aos-animate) {transform:translateY(12px)}
+html:not(.aos-enabled) body [data-aos],
+html body [data-aos]:focus-within {
+  opacity:1!important;
+  transform:none!important;
+  transition:none!important;
+  pointer-events:auto!important;
+}

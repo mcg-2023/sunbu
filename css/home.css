@@ -702,10 +702,6 @@ html:has(.clinic-policy[open]) { overflow:hidden; }
   .broadcast-track figure:hover img {transform:scale(1.04)}
 }
 
-main [data-aos="fade-up"]:not(.aos-animate) {transform:translateY(12px)}
-@media(prefers-reduced-motion:reduce) {
-  main [data-aos] {opacity:1!important;transform:none!important;transition:none!important}
-}
 
 /* Keep the floating control clear of the last lines and anchor targets. */
 @media (max-width:920px), (max-height:760px) {

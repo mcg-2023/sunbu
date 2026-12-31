@@ -46,10 +46,12 @@ for file in ['common','style','revision','subpage','conditions','subpage-motion'
     s=re.sub(r'\[href="(injection|manual-therapy|shockwave|autonomic|location|doctor)\.html"\]', r'[data-related="\1"]', s)
     write(path,normalize_eyebrows(s))
 write('js/layout.js',read('js/layout.js'))
-home=read('js/main.js').replace('duration: 650', 'duration: 300')
+home=read('js/main.js')
 start=home.index('(() => {\n  const slider = document.querySelector("[data-clinic-slider]")')
 end=home.index('(() => {\n  const track = document.querySelector(".facility-track")',start)
-write('js/home.js',home[:start]+home[end:])
+# Shared reveal.js initializes AOS for both the homepage and subpages.
+aos_start=home.rindex('(() => {', end, home.index('window.AOS.init(',end))
+write('js/home.js',home[:start]+home[end:aos_start])
 head="""<!doctype html>
 <html lang="ko">
 <head>

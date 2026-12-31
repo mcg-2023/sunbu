@@ -290,30 +290,3 @@
   goTo(activeIndex, true);
   syncControls();
 })();
-(() => {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (!window.AOS || reducedMotion.matches) {
-    return;
-  }
-
-  window.AOS.init({
-    duration: 300,
-    easing: "ease-out-cubic",
-    offset: 60,
-    once: true,
-    mirror: false,
-  });
-  document.documentElement.classList.add("aos-enabled");
-
-  const refresh = () => window.requestAnimationFrame(() => window.AOS.refresh());
-  window.addEventListener("load", refresh, { once: true });
-  if (document.fonts) {
-    document.fonts.ready.then(refresh);
-  }
-  document.addEventListener("focusin", (event) => {
-    const animated = event.target.closest("[data-aos]");
-    if (animated) {
-      animated.classList.add("aos-animate");
-    }
-  });
-})();
