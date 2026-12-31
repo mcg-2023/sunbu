@@ -11,17 +11,17 @@
 .story-title blockquote {text-align:inherit;color:white;margin:0;font-size:clamp(28px,3.05vw,47px);line-height:1.5;letter-spacing:-.055em}
 .story-title em {font-style:normal;color:var(--yellow)}
 .story-portrait {
-  position:relative;overflow:hidden;width:min(100%,490px);aspect-ratio:1/1.07;margin:0 auto 24px;
+  position:relative;overflow:hidden;width:min(100%,490px);aspect-ratio:1/1.07;margin:32px auto 0;
   mask-image:linear-gradient(black 85%,transparent);
 }
 .story-portrait img {
-  position:absolute;top:-6%;left:-12%;width:112%;max-width:none;height:auto;
+  position:absolute;top:-6%;right:-12%;width:112%;transform:scaleX(-1);max-width:none;height:auto;
 }
-.story-letter {display:grid;grid-template-columns:40% 1fr;gap:4%;align-items:start;padding:clamp(74px,8vw,130px) 0}
-.story-letter header {text-align:center;position:sticky;top:calc(var(--header-height) + 32px)}
-.story #letter-title {text-align:center;font-size:clamp(23px,2.15vw,35px);line-height:1.55;letter-spacing:-.06em;margin:18px 0 0;color:var(--navy)}
+.story-letter {display:grid;grid-template-columns:40% 1fr;gap:4%;align-items:start;padding:clamp(110px,11vw,180px) 0 clamp(74px,8vw,130px)}
+.story-letter header {text-align:left;position:sticky;top:calc(var(--header-height) + 32px)}
+.story #letter-title {text-align:left;font-size:clamp(23px,2.15vw,35px);line-height:1.55;letter-spacing:-.06em;margin:18px 0 0;color:var(--navy)}
 .story #letter-title span {font-size:.78em;color:inherit;white-space:nowrap}
-.story #letter-title strong {background:linear-gradient(transparent 75%,#ffe176 75% 95%,transparent 95%)}
+.story #letter-title strong {font-weight:700!important;background:linear-gradient(transparent 75%,#ffe176 75% 95%,transparent 95%)}
 .story .story-copy p {font-size:clamp(17px,1.27vw,20px);color:#41536b;line-height:1.96;margin:0 0 1.55em;letter-spacing:-.025em}
 .story-copy strong {color:var(--navy);font-weight:600!important}
 .story .story-copy .story-sign {display:flex;justify-content:flex-end;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:36px 0 0;border-top:1px solid #ced8e4;padding-top:25px;font-size:15px}
@@ -41,7 +41,7 @@
   .story-title h1 {justify-content:center;margin-bottom:16px;font-size:15px}
   .story-title h1::before,.story-title h1::after {width:18px}
   .story-title blockquote {font-size:clamp(19px,5.9vw,32px)}
-  .story-letter {padding:54px 0 70px}
+  .story-letter {padding:84px 0 70px}
   .story .story-copy p {font-size:16px;line-height:1.85}
   .story .story-copy .story-sign {font-size:13px}
   .story-sign span {font-size:21px}
