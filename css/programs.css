@@ -26,7 +26,6 @@
 .injection-photos img {display:block;width:100%;height:auto;border-radius:clamp(12px,2vw,24px)}
 .injection-photos img:last-child {
   aspect-ratio:1.45;object-fit:contain;background:#f0f0f0;
-  box-shadow:0 12px 30px #a51d501a;
 }
 .injection-compare figcaption {
   display:grid;grid-template-columns:var(--comparison-columns);gap:var(--photo-gap);align-items:center;color:var(--navy);
