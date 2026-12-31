@@ -36,7 +36,7 @@ def normalize_eyebrows(css):
     css=re.sub(r'(?m)^[^{}\n]*'+legacy+r'[^{}\n]*,\n', '', css)
     return re.sub(r'(?m)^[^{}\n]*'+legacy+r'[^{}\n]*\{[^{}]*\}\n\n?', '', css)
 
-for file in ['common','header','style','revision','subpage','conditions','subpage-motion','equipment']:
+for file in ['common','style','revision','subpage','conditions','subpage-motion','equipment']:
     path='css/'+file+'.css'
     s=re.sub(r'#([a-fA-F0-9]{6})\b',lambda m:tone(*bytes.fromhex(m[1])),read(path))
     s=re.sub(r'(rgba?\()(\d+),\s*(\d+),\s*(\d+)',rgba,s)
@@ -83,8 +83,8 @@ staff = Path('partials/staff.html').read_text(encoding='utf-8-sig')
 intro = Path('partials/intro.html').read_text(encoding='utf-8-sig')
 s = re.sub(r'    <section class="brand-intro".*?</section>',lambda _: intro + staff,s,flags=re.S)
 director = Path('partials/director.html').read_text(encoding='utf-8-sig')
-s = re.sub(r'    <section class="director-section".*?</section>',lambda _: director,s,flags=re.S)
-s = s.replace('</body>', '  <script src="js/director.js"></script>\n</body>')
+s = re.sub(r'    <section class="director-section".*?</section>',lambda _: Path('partials/broadcast.html').read_text(encoding='utf8') + director,s,flags=re.S)
+s = s.replace('</body>', '  <script src="js/broadcast.js"></script>\n  <script src="js/director.js"></script>\n</body>')
 clinics = Path('partials/clinics.html').read_text(encoding='utf-8-sig')
 s = re.sub(r'    <section class="clinic-section".*?</section>',lambda _: clinics,s,flags=re.S)
 s = s.replace('</body>', '  <script src="js/clinics.js"></script>\n</body>')
@@ -98,47 +98,7 @@ for i, room in enumerate(('waiting', 'consultation', 'ultrasound', 'iv', 'physic
     s = s.replace(f'img/temporary/{room}-room-v1.webp', f'img/features/rooms-{i}.webp')
 s = re.sub(r'(src="img/features/rooms-\d\.webp"[^>]*?)width="\d+"\s+height="\d+"', r'\1width="1440" height="960"', s)
 write('index.html',s)
-h=read('js/components/Header.js').replace('brandLetter: true,','')
-h=re.sub(r'(?m)^ *\{ href: "special\.html",.*\n', '', h)
-h=h.replace('logo_wide_reversed.png','logo_wide.png').replace('index.html`, "aria-label"','index.html#top`, "aria-label"')
-h=re.sub(r'(?m)^ +\{ href: [^\n]*reservation: true \},\n','',h)
-h=h.replace('기능까지 살피는 진료','중점 진료').replace('통증을 회복으로 이끄는 치료','진료 프로그램').replace('찬란한 일상을 위한 진료환경','진료 환경')
-h=re.sub(r'    \{ href: "community.html".*?\n','',h)
-h=re.sub(r'(?m)^    \{ href: "location\.html",.*$', '    { href: "columns.html", label: "건강칼럼" },', h)
-h=re.sub(r'(?m)^ +\{ href: "neuralgia\.html".*\n','',h)
-h=h.replace('자율신경 주사치료(SNEPI)','자율신경회복주사(SNEPI)')
-h=h.replace('const navHref = (item) => item.external ? item.href : `${subPrefix}${item.href}`;','''const navHref = ({href}) => {
-    const page = href.split(".")[0];
-    const ids = {about:"intro", doctor:"staff",values:"principles"};
-    const home = isSubPage ? "../index.html" : "";
-    if (ids[page]) return home + "#" + ids[page];
-    return subPrefix + href;
-  };''')
-# Use the first submenu destination for the label on every screen.
-start=h.index('                  isCompact && item.children ? "button" : "a",')
-end=h.index('                item.children &&',start)
-h=h[:start]+'''                  "a",
-                  {
-                    id: `site-nav-trigger-${index}`,
-                    href: navHref(item.children?.[0] ?? item),
-                    className: "main-nav-link",
-                    "aria-controls": !isCompact && item.children ? `site-sub-nav-${index}` : undefined,
-                    "aria-expanded": !isCompact && item.children ? openSubmenu === index : undefined,
-                    "aria-current": !item.children && isCurrent(item.href) ? "page" : undefined,
-                    onClick: closeMenus,
-                  },
-                  item.label
-                ),
-                isCompact && item.children && h("button", {
-                  type: "button",
-                  className: "submenu-toggle",
-                  "aria-label": item.label + " 하위 메뉴",
-                  "aria-controls": `site-sub-nav-${index}`,
-                  "aria-expanded": openSubmenu === index,
-                  onClick: () => setOpenSubmenu(open => open === index ? null : index),
-                }, openSubmenu === index ? "−" : "+"),
-'''+h[end:]
-write('js/components/Header.js',h)
+
 lines=read('js/components/Footer.js').splitlines(True)
 def part(a,b):return ''.join(lines[a-1:b])
 visit = Path('partials/visit.js').read_text(encoding='utf-8-sig')
