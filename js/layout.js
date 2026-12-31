@@ -1,4 +1,20 @@
 (() => {
+  document.querySelectorAll(".clinic-rotating-badge").forEach((badge) => {
+    const letters = Array.from("Shin’s Hand Pain Clinic · ".repeat(2));
+    const ring = document.createElement("div");
+    ring.className = "clinic-badge-text";
+    ring.style.setProperty("--letters", letters.length);
+    letters.forEach((letter, index) => {
+      const span = document.createElement("span");
+      span.style.setProperty("--i", index);
+      span.textContent = letter;
+      ring.append(span);
+    });
+    const logo = document.createElement("span");
+    logo.className = "clinic-badge-logo";
+    badge.replaceChildren(ring, logo);
+  });
+
   if (!window.React || !window.ReactDOM) {
     return;
   }
