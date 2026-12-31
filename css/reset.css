@@ -61,6 +61,8 @@ button {
 }
 
 html.aos-enabled [data-aos="fade-up"]:not(.aos-animate) {transform:translateY(12px)}
+/* Reset offscreen immediately so even a quick return plays the whole reveal. */
+html.aos-enabled [data-aos].aos-init:not(.aos-animate) {transition:none!important}
 html:not(.aos-enabled) body [data-aos],
 html body [data-aos]:focus-within {
   opacity:1!important;

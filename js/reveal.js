@@ -42,8 +42,8 @@
 
   register();
   AOS.init({
-    duration: 800, easing: 'ease-out-quad', offset: 48,
-    once: true, mirror: false, disableMutationObserver: true,
+    duration: 1600, easing: 'ease-in-out', offset: 0,
+    once: false, mirror: false, disableMutationObserver: true,
   });
   document.documentElement.classList.add('aos-enabled');
 
