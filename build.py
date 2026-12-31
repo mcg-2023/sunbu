@@ -101,6 +101,23 @@ s = re.sub(r'    <section class="principles-section".*?</section>', lambda _: Pa
 s = s.replace('여의도기통찬의 마음', '선부신의손 마취통증의학과의 마음')
 write('index.html',s)
 
+# Reuse the story page shell and the same content blocks as the homepage.
+def build_clinic_page(slug, title, sections, scripts):
+    story = Path('sub/about.html').read_text(encoding='utf8')
+    head = story.split('  <main')[0].replace('신의손 스토리', title).replace('data-page="about"', f'data-page="{slug}"')
+    if 'director' in sections:
+        head = head.replace('</head>', '<link rel="stylesheet" href="../css/director.css">\n</head>')
+    content = '\n'.join(Path(f'partials/{section}.html').read_text(encoding='utf8').rstrip() for section in sections)
+    content = content.replace('src="img/', 'src="../img/').replace('href="#director"', 'href="values.html#director"').replace('href="#pain-system"', 'href="../index.html#pain-system"')
+    content = content.replace('>의료진 소개</h2>', '>신의손 의료진</h2>')
+    tail = story[story.index('  <div id="site-footer-root"'):]
+    extra = ''.join(f'  <script src="../js/{script}.js"></script>\n' for script in scripts)
+    page = head + f'  <main id="main-content" class="clinic-page" aria-label="{title}">\n{content}\n  </main>\n'
+    write(f'sub/{slug}.html', page + tail.replace('</body>', extra + '</body>'))
+
+build_clinic_page('doctor', '신의손 의료진', ['staff', 'broadcast'], ['broadcast'])
+build_clinic_page('values', '신의손 약속', ['promises', 'director'], ['promises', 'director'])
+
 lines=read('js/components/Footer.js').splitlines(True)
 def part(a,b):return ''.join(lines[a-1:b])
 visit = Path('partials/visit.js').read_text(encoding='utf-8-sig')

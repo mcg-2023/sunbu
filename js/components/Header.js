@@ -57,13 +57,8 @@
   const subPrefix = isSubPage ? "" : "sub/";
   const itemPages = (item) => [item.href].concat((item.children || []).map((child) => child.href));
   const isActive = (item) => itemPages(item).some(href => href.split("#")[0] === currentPage);
-  const navHref = ({href}) => {
-    const page = href.split(".")[0];
-    const ids = {doctor:"staff",values:"principles"};
-    const home = isSubPage ? "../index.html" : "";
-    if (ids[page]) return home + "#" + ids[page];
-    return subPrefix + href;
-  };
+  const navHref = ({href}) => subPrefix + href;
+
   const findHero = () => document.querySelector("main > .hero, main > .sub-hero");
 
   function Header() {
