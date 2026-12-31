@@ -19,11 +19,12 @@
 }
 .story {overflow-x:clip;--story-spacing:clamp(96px,11vw,176px)}
 .story-letter {display:grid;grid-template-columns:40% 1fr;gap:4%;align-items:start;padding:clamp(132px,13vw,210px) 0 var(--story-spacing)}
-.story-letter {position:relative;isolation:isolate}
+.story-letter {isolation:isolate}
+.story-sign-wrap {position:relative;margin-top:36px}
 .story-letter .signature-badge {
   position:absolute;z-index:-1;pointer-events:none;user-select:none;
   width:calc(var(--seal) * 1.24);height:auto;aspect-ratio:1;
-  right:-4vw;bottom:16px;opacity:.1;
+  right:-4vw;bottom:100%;opacity:.1;
 }
 @media(min-width:1001px) {
   .story .story-letter {width:min(84%,1440px);grid-template-columns:34% 62%}
@@ -35,7 +36,7 @@
 .story #letter-title strong {font-weight:700!important;background:linear-gradient(transparent 75%,#ffe176 75% 95%,transparent 95%)}
 .story .story-copy p {font-size:clamp(17px,1.27vw,20px);color:#41536b;line-height:1.96;margin:0 0 1.55em;letter-spacing:-.025em}
 .story-copy strong {color:var(--navy);font-weight:600!important}
-.story .story-copy .story-sign {display:flex;justify-content:flex-end;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:36px 0 0;border-top:1px solid #ced8e4;padding-top:25px;font-size:15px}
+.story .story-copy .story-sign {display:flex;justify-content:flex-end;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:0;border-top:1px solid #ced8e4;padding-top:25px;font-size:15px}
 .story-sign span {font-family:serif;font-size:25px;color:var(--navy)}
 @media(min-width:1001px) and (max-width:1280px) {
   .story-wrap {width:78%}
