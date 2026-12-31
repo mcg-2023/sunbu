@@ -135,6 +135,7 @@ body, body * { font-weight: 400 !important; }
   letter-spacing:.035em;
   color:#425775;
 }
+.eyebrow.eyebrow--brand {text-transform:none!important;letter-spacing:.025em}
 .eyebrow:lang(ko) {font-family:inherit}
 .eyebrow--intro {color:#496184}
 .eyebrow--section {
@@ -412,7 +413,7 @@ body, body * { font-weight: 400 !important; }
 }
 #clinics .clinic-badge-text span {
   color:var(--navy);font-size:calc(var(--seal) * .074);
-  transform:rotate(calc(var(--i) * 6.428571deg)) translate(-50%,calc(var(--seal) * -.615));
+  transform:rotate(calc(var(--i) * 360deg / var(--letters))) translate(-50%,calc(var(--seal) * -.615));
 }
 #clinics .clinic-badge-logo {--badge-logo-size:calc(var(--seal) * .95);filter:none;background-size:285% auto;background-position:center 14%}
 .focus-layout {display:grid;grid-template-columns:minmax(235px,30%) minmax(0,1fr);isolation:isolate;--extend:clamp(20px,2vw,32px)}

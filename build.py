@@ -8,7 +8,7 @@ base=Path('../yeouido_gitongchan')
 def read(path):return (base/path).read_text(encoding='utf-8-sig')
 def write(path,s):
     Path(path).parent.mkdir(parents=True,exist_ok=True)
-    Path(path).write_text(s.replace('여의도기통찬의원','선부신의손마취통증의학과의원').replace('여의도기통찬','선부신의손').replace('YEOUIDO GITONGCHAN','SHIN’S HAND').replace('GITONGCHAN SPECIAL','SHIN’S HAND SPECIAL').replace('YgtcComponents','ClinicComponents'),encoding='utf8')
+    Path(path).write_text(s.replace('여의도기통찬의원','선부신의손마취통증의학과의원').replace('여의도기통찬','선부신의손').replace('YEOUIDO GITONGCHAN','Shin’s Hand Pain Clinic').replace('GITONGCHAN SPECIAL','Shin’s Hand Pain Clinic').replace('YgtcComponents','ClinicComponents'),encoding='utf8')
 for folder in ['vendor','img/icons','fonts/italianno','fonts/nanum-brush-script']:
     copytree(base/folder,folder,dirs_exist_ok=True)
 for pattern in ['img/keypoints/*-v2.png','img/pain-system/*-v1.png','img/editorial/*natural*.webp','img/temporary/*.webp','img/circle.png']:
@@ -100,6 +100,7 @@ for i, room in enumerate(('waiting', 'consultation', 'ultrasound', 'iv', 'physic
 s = re.sub(r'(src="img/features/rooms-\d\.webp"[^>]*?)width="\d+"\s+height="\d+"', r'\1width="1440" height="960"', s)
 s = re.sub(r'    <section class="principles-section".*?</section>', lambda _: Path('partials/promises.html').read_text(encoding='utf8').strip('\n'), s, flags=re.S)
 s = s.replace('여의도기통찬의 마음', '선부신의손 마취통증의학과의 마음')
+s = s.replace('class="eyebrow eyebrow--section" lang="en">YEOUIDO GITONGCHAN<', 'class="eyebrow eyebrow--section eyebrow--brand" lang="en">Shin’s Hand Pain Clinic<')
 write('index.html',re.sub(r' data-aos-delay="[0-9]+"', '', s))
 
 # Reuse the story page shell and the same content blocks as the homepage.
