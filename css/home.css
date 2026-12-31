@@ -394,7 +394,7 @@ body, body * { font-weight: 400 !important; }
 }
 
 /* 중점 진료 */
-#clinics,.story-letter {--seal:clamp(270px,24vw,420px)}
+#clinics,.story-letter,.portrait-badge {--seal:clamp(270px,24vw,420px)}
 #clinics {
   --heading-gap:clamp(16px,1.4vw,26px);
   position:relative;isolation:isolate;display:block;height:auto;
@@ -414,12 +414,10 @@ body, body * { font-weight: 400 !important; }
   opacity:.23;
 }
 .portrait-badge {
-  --seal: 24cqw;
-  position:absolute;top:4%;left:2%;width:calc(var(--seal) * 1.24);height:auto;aspect-ratio:1;
-  opacity:.26;pointer-events:none;user-select:none;
+  position:absolute;top:clamp(16px,3vw,48px);right:3vw;z-index:-1;
+  width:calc(var(--seal) * 1.24);height:auto;aspect-ratio:1;overflow:clip;
+  opacity:.1;pointer-events:none;user-select:none;
 }
-.staff-profile .portrait-badge {left:auto;right:2%}
-body[data-page="doctor"] .staff-profile figure {container-type:inline-size}
 :is(#clinics,.portrait-badge,.signature-badge) .clinic-badge-text span {
   color:var(--navy);font-size:calc(var(--seal) * .074);
   transform:rotate(calc(var(--i) * 360deg / var(--letters))) translate(-50%,calc(var(--seal) * -.615));
@@ -452,11 +450,12 @@ body[data-page="doctor"] .staff-profile figure {container-type:inline-size}
 .focus-detail strong {color:var(--yellow);font-size:clamp(17px,1.35vw,24px);letter-spacing:-.025em}
 #clinics .focus-detail p {margin:10px 0 0;max-width:630px;font-size:clamp(16px,1.1vw,20px);line-height:1.65;letter-spacing:-.025em;color:white}
 @media(min-width:921px) and (min-height:761px) {
+ .portrait-badge {right:118px}
  .focus-inner {width:min(calc(100% - 238px),1380px)}
 }
 @media(max-width:700px) {
  .focus-inner {width:90%}
- #clinics,.story-letter {--seal:clamp(170px,44vw,230px)}
+ #clinics,.story-letter,.portrait-badge {--seal:clamp(170px,44vw,230px)}
  #clinics {--heading-gap:14px}
  #clinics .clinic-rotating-badge {right:8px;opacity:.16}
  #clinic-title {font-size:28px}
