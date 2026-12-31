@@ -621,7 +621,6 @@ html:has(.clinic-policy[open]) { overflow:hidden; }
   .promise-list li:first-child {border-top:1px solid #ffffff45}
   .promise-list li {min-height:clamp(180px,28svh,280px);align-content:center}
 }
-.promise-intro a {display:inline-block;margin-top:30px;padding-bottom:6px;border-bottom:2px solid var(--yellow);color:white}
 .promise-list {margin:0;padding:0;list-style:none;border-top:1px solid #ffffff45}
 .promise-list li {
   position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.5vw,46px);
@@ -651,8 +650,7 @@ html:has(.clinic-policy[open]) { overflow:hidden; }
   #director .eyebrow--numbered::before {width:15px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .promise-list li::after,.promise-intro a,.credential-card,.broadcast-track img,.sub-point-card {transition:transform .45s ease,box-shadow .45s ease,color .3s}
-  .promise-intro a:hover {color:var(--yellow)}
+  .promise-list li::after,.credential-card,.broadcast-track img,.sub-point-card {transition:transform .45s ease,box-shadow .45s ease,color .3s}
   .credential-card:hover,.sub-point-card:hover {transform:translateY(-5px);box-shadow:0 15px 35px #10244916}
   .broadcast-track figure:hover img {transform:scale(1.04)}
   @supports (animation-timeline:view()) {
