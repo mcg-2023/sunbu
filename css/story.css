@@ -71,8 +71,9 @@
 .story-meaning {background:#f1f6fb;text-align:left}
 .story-meaning .story-wrap {display:grid;grid-template-columns:40% 1fr;gap:4%}
 .story-meaning .story-copy p:last-child {margin-bottom:0}
-.story #meaning-title {text-align:left;margin-top:32px}
-#meaning-title span {display:block;color:var(--yellow);font:100px/.6 Georgia,serif!important}
+.story #meaning-title {text-align:left;margin-top:8px}
+.story-meaning .story-quote {display:block;height:46px;color:var(--yellow);font:100px/.6 Georgia,serif!important}
+.story-meaning .eyebrow {margin:0}
 .story-visit {text-align:center}
 .story-steps {
   display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
