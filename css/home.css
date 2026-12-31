@@ -573,7 +573,7 @@ body, body * { font-weight: 400 !important; }
   text-wrap:balance;
 }
 .program-marquee {
-  margin:0;overflow:clip;background:#d6efff;color:var(--navy);
+  margin:0;overflow:clip;color:var(--navy);
   padding-block:clamp(24px,3vw,54px);pointer-events:none;
 }
 .program-marquee-track {display:flex;width:max-content;opacity:.18}
@@ -664,9 +664,9 @@ html:has(.clinic-policy[open]) { overflow:hidden; }
 .promise-list li.is-active::after {transform:scaleX(1)}
 
 /* Homepage only. The standalone promise page keeps its navy theme. */
+.program-marquee,.hero ~ #principles {background:#eaf1f8}
 .hero ~ #principles {
   padding-block:clamp(108px,12vw,210px);
-  background:#eaf1f8;
   color:var(--navy);
 }
 #principles #principles-title, #principles .promise-list h3 {font-weight:700!important}
