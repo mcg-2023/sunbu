@@ -8,16 +8,16 @@
   const navItems = [
     {
       href: "about.html",
-      label: "선부신의손 이야기",
+      label: "선부신의손 마취통증의학과 이야기",
       children: [
-        { href: "about.html", label: "선부신의손 스토리" },
-        { href: "doctor.html", label: "선부신의손 의료진" },
-        { href: "values.html", label: "선부신의손 약속" },
+        { href: "about.html", label: "선부신의손 마취통증의학과 스토리" },
+        { href: "doctor.html", label: "선부신의손 마취통증의학과 의료진" },
+        { href: "values.html", label: "선부신의손 마취통증의학과 약속" },
       ],
     },
     {
       href: "neck-shoulder.html",
-      label: "신의손 중점진료",
+      label: "중점진료",
       
       justifyChildren: true,
       children: [
@@ -30,7 +30,7 @@
     },
     {
       href: "injection.html",
-      label: "신의손 진료프로그램",
+      label: "진료프로그램",
       
       children: [
         { href: "injection.html", label: "주사치료" },
@@ -41,7 +41,7 @@
       ],
     },
     {
-      href: "equipment.html#c-arm", label: "신의손 둘러보기",
+      href: "equipment.html#c-arm", label: "둘러보기",
       children: [
         { href: "equipment.html#c-arm", label: "C-arm" },
         { href: "equipment.html#ultrasound", label: "초음파진단장치" },

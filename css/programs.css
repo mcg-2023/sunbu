@@ -20,3 +20,46 @@
   .subpage-main .sub-hero-desc {word-break:keep-all}
   .program-note {padding:22px}
 }
+
+#main-content .injection-hero {
+  display:block!important;position:relative;min-height:0;height:auto;
+  padding:calc(var(--header-height) + clamp(28px,4vw,70px)) 0 clamp(44px,5vw,80px);
+  background:radial-gradient(ellipse at 90% 95%,#553354,transparent 55%),#102449;
+}
+#main-content .injection-hero::before,#main-content .injection-hero::after {display:none}
+.injection-layout {
+  display:grid;align-items:center;grid-template-columns:41% 55%;column-gap:4%;
+  width:min(82%,1320px);margin:auto;color:white;word-break:keep-all;
+}
+.injection-heading {text-align:left}
+#main-content #injection-title {font-size:clamp(42px,5vw,82px);line-height:1.2;text-align:left;color:white;margin:15px 0 24px}
+.injection-heading p {font-size:clamp(18px,1.55vw,28px);line-height:1.65;letter-spacing:-.045em}
+.injection-heading strong {color:#ffaacd}
+.injection-compare {margin:0;overflow:hidden;border-radius:24px;background:white;box-shadow:0 20px 50px #030b232b}
+.injection-compare img {display:block;width:100%;height:auto}
+.injection-compare figcaption {
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:var(--navy);
+  padding:20px 0;text-align:center;font-size:clamp(16px,1.3vw,23px);letter-spacing:-.04em;
+}
+.injection-compare b {font:italic 18px Georgia;color:#78859b}
+.injection-compare small {display:block;margin-top:5px;font-size:.82em}
+.injection-compare span:last-child,.steroid-note strong {color:#b21958}
+.injection-layout .injection-disclaimer {grid-column:2;margin:18px 0 0;color:#f2eaf3;line-height:1.6;font-size:14px;text-align:center}
+#shintong {scroll-margin-top:var(--header-height)}
+.steroid-note {padding:clamp(24px,4vw,56px);border:none;border-radius:20px;background:linear-gradient(115deg,#f7f9fe,#ffedf4)}
+.steroid-note h3 {font-size:clamp(21px,2vw,32px);line-height:1.45}
+.steroid-note a {margin-top:12px;padding:13px 22px;border-radius:30px;background:var(--navy);color:white;text-decoration:none}
+.steroid-note a:hover {background:#99214e}
+@media(max-width:960px) {
+ .injection-layout {display:block;width:min(87%,580px)}
+ .injection-heading,#main-content #injection-title {text-align:center}
+ .injection-heading {margin-bottom:24px}
+ .injection-compare figcaption {font-size:clamp(13px,3.8vw,19px);padding:15px 0}
+ .injection-compare b {font-size:13px}
+ .injection-layout .injection-disclaimer {font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .injection-compare {animation:injection-arrive .85s ease-out both}
+ @keyframes injection-arrive {from{opacity:0;transform:translateY(20px)}}
+ .steroid-note a {transition:background .25s}
+}

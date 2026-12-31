@@ -71,14 +71,14 @@ for a,b in zip(['care-v2','assessment-v1','movement-v1'],['heroes/values-natural
     s=s.replace('home-hero/'+a,b)
 for i,f in zip([10,22,23,26,24,25],['waiting-room','consultation-room','ultrasound-room','iv-room','physical-therapy-room','manual-therapy-room']):
     s=s.replace(f'Ygitongchan/{i}.webp',f'temporary/{f}-v1.webp')
-s=s.replace('doc-main-no-logo-v1.png','heroes/doctor-natural-v1.webp').replace('이동현 대표원장','진료 상담 예시').replace('대표원장 이동현','선부신의손 의료진').replace('여의도기통찬의원이','선부신의손이')
+s=s.replace('doc-main-no-logo-v1.png','heroes/doctor-natural-v1.webp').replace('이동현 대표원장','진료 상담 예시').replace('대표원장 이동현','선부신의손 의료진').replace('여의도기통찬의원이','선부신의손 마취통증의학과가')
 s=s.replace('기통찬 일상','편안한 일상').replace('기통찬이라는 이름에는','선부신의손이라는 이름에는').replace('기통샷주사','통증 주사').replace('스테로이드 없이,','상태에 맞춰,').replace('스테로이드 제로, 걱정까지 덜어낸 치료','환자의 상태를 고려한 치료').replace('스테로이드 제로','맞춤 진료')
 s=re.sub(r'<section class="night-care-section".*?</section>\s*','',s,flags=re.S)
 s=re.sub(r'    <section class="special-section".*?</section>', '', s, flags=re.S)
 s=s.replace('class="facility-section"','class="facility-section" id="facility"')
 targets={'about':'principles','values':'director','doctor':'pain-system','spaces':'facility-track'}
 s=re.sub(r'href="sub/([\w-]+).html[^"]*"',lambda m:'href="#'+targets.get(m[1],'facility')+'"',s)
-s=s.replace('여의도기통찬의원<br>', '선부신의손<br>').replace('여의도기통찬의원 <span>','선부신의손 <span>')
+s=s.replace('여의도기통찬의원<br>', '선부신의손<br>').replace('여의도기통찬의원 <span>','선부신의손 마취통증의학과 <span>')
 staff = Path('partials/staff.html').read_text(encoding='utf-8-sig')
 intro = Path('partials/intro.html').read_text(encoding='utf-8-sig')
 s = re.sub(r'    <section class="brand-intro".*?</section>',lambda _: intro + Path('partials/broadcast.html').read_text(encoding='utf8') + staff,s,flags=re.S)
@@ -97,6 +97,8 @@ s=s.replace('5가지의','5가지').replace('특수치료실','도수치료실')
 for i, room in enumerate(('waiting', 'consultation', 'ultrasound', 'iv', 'physical-therapy', 'manual-therapy')):
     s = s.replace(f'img/temporary/{room}-room-v1.webp', f'img/features/rooms-{i}.webp')
 s = re.sub(r'(src="img/features/rooms-\d\.webp"[^>]*?)width="\d+"\s+height="\d+"', r'\1width="1440" height="960"', s)
+s = re.sub(r'    <section class="principles-section".*?</section>', lambda _: Path('partials/promises.html').read_text(encoding='utf8').strip('\n'), s, flags=re.S)
+s = s.replace('여의도기통찬의 마음', '선부신의손 마취통증의학과의 마음')
 write('index.html',s)
 
 lines=read('js/components/Footer.js').splitlines(True)

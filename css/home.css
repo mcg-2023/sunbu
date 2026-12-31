@@ -394,7 +394,7 @@ body, body * { font-weight: 400 !important; }
 
 /* 중점 진료 */
 #clinics {
-  --seal:clamp(220px,19vw,330px);
+  --seal:clamp(270px,24vw,420px);
   --heading-gap:clamp(16px,1.4vw,26px);
   position:relative;isolation:isolate;display:block;height:auto;
   padding:var(--heading-gap) 0 clamp(108px,10vw,180px);
@@ -410,13 +410,13 @@ body, body * { font-weight: 400 !important; }
   position:absolute;z-index:-1;pointer-events:none;user-select:none;
   width:var(--seal);height:var(--seal);right:40px;
   top:var(--heading-gap);
-  opacity:.11;
+  opacity:.23;
 }
 #clinics .clinic-badge-text span {
   color:var(--navy);font-size:calc(var(--seal) * .063);
   transform:rotate(calc(var(--i) * 6.428571deg)) translateY(calc(var(--seal) * -.48));
 }
-#clinics .clinic-badge-logo {--badge-logo-size:calc(var(--seal) * .56);filter:grayscale(1)}
+#clinics .clinic-badge-logo {--badge-logo-size:calc(var(--seal) * .65);filter:none;background-size:285% auto;background-position:center 14%}
 .focus-layout {display:grid;grid-template-columns:minmax(235px,30%) minmax(0,1fr);isolation:isolate;--extend:clamp(20px,2vw,32px)}
 .focus-list {display:flex;flex-direction:column;min-width:0}
 .focus-card {
@@ -448,8 +448,8 @@ body, body * { font-weight: 400 !important; }
 }
 @media(max-width:700px) {
  .focus-inner {width:90%}
- #clinics {--seal:clamp(144px,36vw,190px);--heading-gap:14px}
- #clinics .clinic-rotating-badge {right:8px;opacity:.075}
+ #clinics {--seal:clamp(170px,44vw,230px);--heading-gap:14px}
+ #clinics .clinic-rotating-badge {right:8px;opacity:.16}
  #clinic-title {font-size:28px}
  .focus-layout {display:block;--extend:3vw}
  .focus-card {min-height:62px}
@@ -601,3 +601,53 @@ html:has(.clinic-policy[open]) { overflow:hidden; }
 .policy-call { background:var(--yellow); padding:14px; border-radius:8px; font-size:17px; }
 .policy-source { font-size:14px; line-height:1.6; text-decoration:underline; text-underline-offset:4px; }
 @media(max-width:1100px) { .clinic-policies { justify-self:center; } }
+
+#principles {
+  display:block; height:auto; min-height:0; overflow:visible;
+  background:radial-gradient(ellipse at top left,#203f68,transparent 64%),#0d2040;
+  color:white; padding:clamp(72px,8vw,148px) 0; word-break:keep-all;
+}
+.promise-layout {
+  width:min(84%,1320px); margin:auto; display:grid; align-items:start;
+  grid-template-columns: 38% 1fr; gap:8%;
+}
+.promise-intro {position:sticky;top:calc(var(--header-height) + 60px)}
+#principles #principles-title {color:white; text-align:left; font-size:clamp(36px,4.1vw,68px)!important; line-height:1.2;letter-spacing:-.06em;margin:25px 0}
+#principles #principles-title span {display:block;color:white!important;font-size:clamp(18px,1.7vw,29px)!important;margin-bottom:12px;letter-spacing:-.045em}
+#principles p {color:#d4dfed;font-size:clamp(16px,1.12vw,20px);line-height:1.85;letter-spacing:-.03em;margin:0}
+.promise-intro p {max-width:24em}
+.promise-intro a {display:inline-block;margin-top:30px;padding-bottom:6px;border-bottom:2px solid var(--yellow);color:white}
+.promise-list {margin:0;padding:0;list-style:none;border-top:1px solid #ffffff45}
+.promise-list li {
+  position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.5vw,46px);
+  padding:clamp(26px,2.4vw,44px) 0;border-bottom:1px solid #ffffff45;
+}
+.promise-list li>span {font:italic clamp(25px,2.3vw,40px)/1 Georgia,serif;color:var(--yellow)}
+.promise-list h3 {margin:0 0 10px;line-height:1.35;color:white;font-size:clamp(21px,1.65vw,30px);letter-spacing:-.045em}
+.promise-list li::after {content:"";position:absolute;bottom:-1px;width:100%;height:2px;background:var(--yellow);transform-origin:left;transform:scaleX(0)}
+.promise-list li:hover::after {transform:scaleX(1)}
+#clinic-title,#pain-system-title,#facility-title {word-break:keep-all;text-wrap:balance}
+@media(max-width:960px) {
+  .promise-layout {display:block;width:86%}
+  .promise-intro {position:static;margin-bottom:42px}
+  .promise-intro p {max-width:none}
+  #principles p {font-size:15px}
+  #clinic-title {max-width:11em;font-size:clamp(22px,4.7vw,32px)}
+}
+@media(max-width:580px) {
+  #clinic-title {max-width:8em;line-height:1.32;margin-bottom:22px}
+  #director .eyebrow--numbered {letter-spacing:-.045em;gap:6px;font-size:13px}
+  #director .eyebrow--numbered::before {width:15px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .promise-list li::after,.promise-intro a,.credential-card,.broadcast-track img,.sub-point-card {transition:transform .45s ease,box-shadow .45s ease,color .3s}
+  .promise-intro a:hover {color:var(--yellow)}
+  .credential-card:hover,.sub-point-card:hover {transform:translateY(-5px);box-shadow:0 15px 35px #10244916}
+  .broadcast-track figure:hover img {transform:scale(1.04)}
+  @supports (animation-timeline:view()) {
+    .promise-list li,.staff-credentials .credential-card,.sub-feature-card {
+      animation:clinic-rise linear both; animation-timeline:view();animation-range:entry 0% entry 85%;
+    }
+    @keyframes clinic-rise {from {opacity:.7;translate:0 24px} to {opacity:1;translate:0 0}}
+  }
+}
