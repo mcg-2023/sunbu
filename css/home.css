@@ -573,14 +573,14 @@ body, body * { font-weight: 400 !important; }
   text-wrap:balance;
 }
 .program-marquee {
-  margin:0;overflow:clip;background:white;color:#344f72;
+  margin:0;overflow:clip;background:white;color:var(--navy);
   padding-block:clamp(24px,3vw,54px);pointer-events:none;
 }
-.program-marquee-track {display:flex;width:max-content}
+.program-marquee-track {display:flex;width:max-content;opacity:.18}
 .program-marquee-track span {
   display:flex;align-items:center;white-space:nowrap;
-  font:italic clamp(42px,6vw,112px)/1.15 Georgia,serif;
-  letter-spacing:-.04em;
+  font:clamp(42px,6vw,112px)/1.15 "Pretendard Variable",sans-serif;
+  text-transform:uppercase;letter-spacing:-.02em;
 }
 .program-marquee-track span::after {
   content:"";width:.17em;height:.17em;margin-inline:.6em;
@@ -588,7 +588,7 @@ body, body * { font-weight: 400 !important; }
 }
 @media(prefers-reduced-motion:reduce) {
   .program-marquee-track {margin:auto}
-  .program-marquee-track span {font-size:min(8vw,84px)}
+  .program-marquee-track span {font-size:min(7.5vw,84px)}
   .program-marquee-track span::after {display:none}
 }
 .pain-system-section,
