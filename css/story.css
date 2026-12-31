@@ -19,13 +19,12 @@
 }
 .story {overflow-x:clip;--story-spacing:clamp(96px,11vw,176px)}
 .story-letter {display:grid;grid-template-columns:40% 1fr;gap:4%;align-items:start;padding:clamp(132px,13vw,210px) 0 var(--story-spacing)}
-.story-letter .story-copy {position:relative;isolation:isolate}
+.story-letter {position:relative;isolation:isolate}
 .story-letter .signature-badge {
   position:absolute;z-index:-1;pointer-events:none;user-select:none;
   width:calc(var(--seal) * 1.24);height:auto;aspect-ratio:1;
-  right:0;top:calc(100% + 20px);opacity:.18;
+  right:-4vw;bottom:16px;opacity:.1;
 }
-.story .story-letter {padding-bottom:calc(var(--seal) * 1.36 + 20px)}
 @media(min-width:1001px) {
   .story .story-letter {width:min(84%,1440px);grid-template-columns:34% 62%}
   .story .story-letter .story-copy p:not(.story-sign) {font-size:clamp(16px,1.21vw,19px)}
