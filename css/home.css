@@ -305,7 +305,7 @@ body, body * { font-weight: 400 !important; }
 .visit-info dd { margin:0; }
 .visit-info .visit-saturday {
   display:inline-block;margin-left:8px;padding:2px 6px;border-radius:4px;
-  background:#80efd5;color:var(--navy);font-size:13px;line-height:1.35;white-space:nowrap;
+  background:var(--yellow);color:var(--navy);font-size:13px;line-height:1.35;white-space:nowrap;
 }
 @container (max-width:300px) {
   .visit-info dl {column-gap:8px}
