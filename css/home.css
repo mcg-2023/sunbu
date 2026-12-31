@@ -311,6 +311,7 @@ body, body * { font-weight: 400 !important; }
 .visit-info dl div { text-align:left; display:grid; grid-column:1/-1; grid-template-columns:subgrid; font-size:clamp(16px,1.04vw,17px); line-height:1.65; }
 .visit-info dt { color:var(--yellow); }
 .visit-info dd { margin:0; }
+.visit-info .visit-saturday {margin:10px 0 0;text-align:left;color:#80efd5;font-size:clamp(16px,1.04vw,17px);line-height:1.65}
 .visit-notices { margin-top:16px; text-align:left; }
 .visit-notices p { margin:0; color:white; font-size:16px; line-height:1.75; letter-spacing:-.02em; }
 .visit-address { text-align:left; margin-top:22px; padding-top:20px; border-top:1px solid #ffffff38; }
