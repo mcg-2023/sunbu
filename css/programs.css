@@ -32,6 +32,15 @@
 .injection-compare small {display:block;margin-top:5px;font-size:.82em}
 .injection-compare span:last-child,.steroid-note strong {color:#b21958}
 #shintong {scroll-margin-top:var(--header-height)}
+#shintong .injection-compare {max-width:1000px;margin-inline:auto}
+#shintong .injection-principle {max-width:790px;margin:clamp(36px,4vw,64px) auto 0;word-break:keep-all;text-wrap:balance}
+#shintong .injection-principle p {margin:0;text-align:center;color:#41536b;font-size:clamp(16px,1.32vw,20px);line-height:1.85}
+#shintong .injection-principle .injection-lead {color:var(--navy);font-size:clamp(18px,1.6vw,24px)}
+#shintong .injection-principle h2 {
+  margin:8px 0 22px;text-align:center;color:var(--navy);font-weight:700!important;
+  font-size:clamp(25px,3.2vw,48px)!important;line-height:1.3;letter-spacing:-.05em;
+}
+#shintong .injection-principle strong {white-space:nowrap;color:var(--navy);font-weight:700!important;background:linear-gradient(transparent 74%,#ffe78c 74% 96%,transparent 96%)}
 .steroid-note {padding:clamp(24px,4vw,56px);border:none;border-radius:20px;background:linear-gradient(115deg,#f7f9fe,#ffedf4)}
 .steroid-note h3 {font-size:clamp(21px,2vw,32px);line-height:1.45}
 .steroid-note a {margin-top:12px;padding:13px 22px;border-radius:30px;background:var(--navy);color:white;text-decoration:none}
@@ -41,6 +50,7 @@
  .injection-compare b {font-size:13px}
 }
 @media(max-width:720px) {
+ #shintong .injection-photos img {aspect-ratio:1.45;object-fit:cover}
  .injection-compare figcaption {padding:10px 0}
 }
 @media(prefers-reduced-motion:no-preference) {
