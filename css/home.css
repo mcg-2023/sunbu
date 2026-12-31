@@ -401,18 +401,18 @@ body, body * { font-weight: 400 !important; }
 .focus-inner {width:min(88%,1380px);margin:auto}
 .focus-heading {
   display:flex;align-items:center;
-  min-height:calc(.915 * var(--seal));
+  min-height:calc(1.07 * var(--seal));
 }
 #clinic-title {margin:10px 0 0;font-size:clamp(30px,3vw,50px);letter-spacing:-.055em;text-align:left;color:inherit}
 #clinics .clinic-rotating-badge {
   position:absolute;z-index:-1;pointer-events:none;user-select:none;
-  width:var(--seal);height:var(--seal);right:40px;
+  width:calc(var(--seal) * 1.24);aspect-ratio:1;height:auto;right:40px;
   top:var(--heading-gap);
   opacity:.23;
 }
 #clinics .clinic-badge-text span {
-  color:var(--navy);font-size:calc(var(--seal) * .063);
-  transform:rotate(calc(var(--i) * 6.428571deg)) translateY(calc(var(--seal) * -.48));
+  color:var(--navy);font-size:calc(var(--seal) * .074);
+  transform:rotate(calc(var(--i) * 6.428571deg)) translate(-50%,calc(var(--seal) * -.615));
 }
 #clinics .clinic-badge-logo {--badge-logo-size:calc(var(--seal) * .95);filter:none;background-size:285% auto;background-position:center 14%}
 .focus-layout {display:grid;grid-template-columns:minmax(235px,30%) minmax(0,1fr);isolation:isolate;--extend:clamp(20px,2vw,32px)}
