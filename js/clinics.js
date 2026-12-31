@@ -14,7 +14,9 @@
     selected.setAttribute('aria-pressed', 'false');
     selected = card;
     card.setAttribute('aria-pressed', 'true');
-    detail.querySelector('img').src = card.dataset.image;
+    const image = detail.querySelector('img');
+    image.src = card.dataset.image;
+    image.alt = card.querySelector('span').textContent + ' 통증 부위';
     detail.querySelector('h3').textContent = card.dataset.title;
     detail.querySelector('strong').textContent = card.dataset.subtitle;
     detail.querySelector('p').textContent = card.dataset.desc;

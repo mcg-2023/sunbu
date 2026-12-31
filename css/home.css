@@ -51,16 +51,15 @@ body, body * { font-weight: 400 !important; }
 .quick-link--reservation { background: #03c75a; color: var(--navy); }
 .quick-link--reservation img { background: white; border-radius: 5px; }
 
-.business-details { display:flex; flex-wrap:wrap; gap:6px 26px; margin:0; color:white; font-size:15px; line-height:1.65; text-align:left; word-break:keep-all; }
+.business-details { display:flex; flex-wrap:wrap; gap:6px 26px; margin:0; color:white; font-size:16px; line-height:1.65; text-align:left; word-break:keep-all; }
 .business-details div { display:flex; gap:10px; }
 .business-details div:last-child { width:100%; }
-.business-details dt { flex:none; color:#c2ccdf; }
+.business-details dt { flex:none; color:white; }
 .business-details dd { margin:0; }
 @media(max-width:1100px) {
   .business-details { display:grid; }
-  .business-details dt { width:68px; }
+  .business-details dt { width:5em; }
 }
-@media(max-width:420px) { .business-details { font-size:14px; } }
 
 .footer-map { position:relative; grid-template-rows:clamp(350px,40vw,440px); background:white; }
 .map-clinic-name {
@@ -304,22 +303,20 @@ body, body * { font-weight: 400 !important; }
 .visit-info { display:flex; flex-direction:column; justify-content:center; padding:clamp(32px,3vw,50px) 8%; background:var(--navy); color:white; word-break:keep-all; }
 #visit-title { color:white; text-align:left; margin:0; font-size:clamp(23px,1.8vw,31px); letter-spacing:-.045em; line-height:1.4; }
 .visit-info .visit-phone {align-self:flex-start;color:var(--yellow);margin-top:6px;font-size:clamp(26px,2.1vw,36px);letter-spacing:.02em}
-.visit-info dl { border-top:1px solid #ffffff38; margin:20px 0 0; padding-top:20px; display:grid; gap:10px; }
+.visit-info dl { border-top:1px solid #ffffff38; margin:20px 0 0; padding-top:20px; display:grid; grid-template-columns:max-content 1fr; gap:10px 16px; }
 .visit-info dd {font-variant-numeric:tabular-nums}
 #hours, #spine {scroll-margin-top:var(--header-height)}
 .pain-system-details a {text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8596ac}
 .pain-system-details a:hover {text-decoration-color:var(--yellow)}
-.visit-info dl div { text-align:left; display:grid; grid-template-columns:4em 1fr; gap:10px; font-size:clamp(14px,1.04vw,17px); line-height:1.65; }
+.visit-info dl div { text-align:left; display:grid; grid-column:1/-1; grid-template-columns:subgrid; font-size:clamp(16px,1.04vw,17px); line-height:1.65; }
 .visit-info dt { color:var(--yellow); }
 .visit-info dd { margin:0; }
-.visit-info small { display:inline-block; margin-left:.6em; color:#d4dfef; font-size:.87em; }
 .visit-notices { margin-top:16px; text-align:left; }
-.visit-notices p { margin:0; color:#d4dfef; font-size:clamp(14px,1vw,16px); line-height:1.75; letter-spacing:-.02em; }
+.visit-notices p { margin:0; color:white; font-size:16px; line-height:1.75; letter-spacing:-.02em; }
 .visit-address { text-align:left; margin-top:22px; padding-top:20px; border-top:1px solid #ffffff38; }
 .visit-address h3 { font-size:16px; color:var(--yellow); margin:0 0 6px; }
 .visit-address p, .travel-item p { margin:0; font-size:clamp(14px,1.04vw,17px); line-height:1.65; letter-spacing:-.025em; }
-.visit-address p { color:white; }
-.visit-address p+p { color:#d4dfef; }
+.visit-address p { color:white; font-size:clamp(16px,1.04vw,17px); }
 .visit-travel { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid #e2e8ef; padding:32px 0; }
 .travel-item { display:flex; gap:14px; padding:0 clamp(18px,2.4vw,44px); color:var(--navy); text-align:left; word-break:keep-all; }
 .travel-item + .travel-item { border-left:1px solid #dce3eb; }
@@ -338,9 +335,6 @@ body, body * { font-weight: 400 !important; }
   .travel-item h3 { font-size:17px; margin-bottom:3px; }
   .travel-item svg { width:24px; }
 }
-@media(max-width:1190px) {
-  .visit-info small { display:block; margin:0; }
-}
 
 @media(min-width:921px) and (min-height:761px) {
   .visit-layout { width:min(calc(100% - 286px),1440px); grid-template-columns:63% 37%; }
@@ -355,12 +349,10 @@ body, body * { font-weight: 400 !important; }
   .map-tabs button { padding:12px 8px; }
   .visit-info {padding:36px 8%}
   .visit-google .footer-map-frame { min-height:0; }
-  .visit-info dl div {font-size:15px}
 }
 @media(max-width:520px) {
   .visit-google {grid-template-rows:auto 1fr}
   .visit-google .map-clinic-name {position:static;grid-row:1;width:100%;padding:10px;text-align:center}
-  .visit-info dl div {font-size:14px}
 }
 
 
@@ -614,9 +606,9 @@ html:has(.clinic-policy[open]) { overflow:hidden; }
 .promise-intro {position:sticky;top:calc(var(--header-height) + 60px)}
 #principles #principles-title {color:white; text-align:left; font-size:clamp(36px,4.1vw,68px)!important; line-height:1.2;letter-spacing:-.06em;margin:25px 0}
 #principles #principles-title span {display:block;color:white!important;font-size:clamp(18px,1.7vw,29px)!important;margin-bottom:12px;letter-spacing:-.045em}
-#principles p {color:#d4dfed;font-size:clamp(16px,1.12vw,20px);line-height:1.85;letter-spacing:-.03em;margin:0}
+#principles p {color:white;font-size:clamp(16px,1.12vw,20px);line-height:1.85;letter-spacing:-.03em;margin:0}
 @media(min-width:961px) {
-  #principles .promise-intro p {font-size:clamp(14px,1.32vw,20px)}
+  #principles .promise-intro p {font-size:clamp(16px,1.32vw,20px)}
   #principles .promise-list {padding-block:var(--promise-buffer,80px) calc(var(--promise-buffer,80px) + 110px);border-top:none}
   .promise-list li:first-child {border-top:1px solid #ffffff45}
   .promise-list li {min-height:clamp(180px,28svh,280px);align-content:center}
@@ -629,11 +621,11 @@ html:has(.clinic-policy[open]) { overflow:hidden; }
 .promise-list li>span {font:italic clamp(25px,2.3vw,40px)/1 Georgia,serif;color:var(--yellow)}
 .promise-list h3 {margin:0 0 10px;line-height:1.35;color:white;font-size:clamp(21px,1.65vw,30px);letter-spacing:-.045em}
 .promise-list li::after {content:"";position:absolute;bottom:-1px;width:100%;height:2px;background:var(--yellow);transform-origin:left;transform:scaleX(0)}
-.promise-list.has-active li:not(.is-active) {opacity:.62}
+.promise-list.has-active li:not(.is-active) {opacity:.9}
 .promise-list li.is-active h3 {color:var(--yellow)}
 .promise-list li.is-active::after {transform:scaleX(1)}
 @media(prefers-reduced-motion:no-preference) {
-  .promise-list li {transition:opacity .35s ease}
+  .promise-list li {transition:opacity .3s ease}
   .promise-list h3 {transition:color .35s ease}
 }
 #clinic-title,#pain-system-title,#facility-title {word-break:keep-all;text-wrap:balance}
@@ -641,7 +633,6 @@ html:has(.clinic-policy[open]) { overflow:hidden; }
   .promise-layout {display:block;width:86%}
   .promise-intro {position:static;margin-bottom:42px}
   .promise-intro p {max-width:none}
-  #principles p {font-size:15px}
   #clinic-title {max-width:11em;font-size:clamp(22px,4.7vw,32px)}
 }
 @media(max-width:580px) {
@@ -657,6 +648,14 @@ html:has(.clinic-policy[open]) { overflow:hidden; }
     .staff-credentials .credential-card,.sub-feature-card {
       animation:clinic-rise linear both; animation-timeline:view();animation-range:entry 0% entry 85%;
     }
-    @keyframes clinic-rise {from {opacity:.7;translate:0 24px} to {opacity:1;translate:0 0}}
+    @keyframes clinic-rise {from {translate:0 24px} to {opacity:1;translate:0 0}}
+  }
+}
+
+/* Keep the floating control clear of the last lines and anchor targets. */
+@media (max-width:920px), (max-height:760px) {
+  html {scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .site-footer .footer-business::after {
+    content:"";display:block;height:calc(80px + env(safe-area-inset-bottom));
   }
 }

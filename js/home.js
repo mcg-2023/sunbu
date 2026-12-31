@@ -297,7 +297,7 @@
   }
 
   window.AOS.init({
-    duration: 650,
+    duration: 300,
     easing: "ease-out-cubic",
     offset: 60,
     once: true,

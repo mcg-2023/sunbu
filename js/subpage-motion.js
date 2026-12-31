@@ -90,10 +90,10 @@
       effect = index === 0 ? 'fade-right' : 'fade-left';
     } else if (element.matches('.sub-vision-card, .sub-value-card, .about-philosophy-card')) {
       effect = 'zoom-in';
-      element.dataset.aosDelay = String(Math.min(index, 2) * 100);
+
     } else if (element.matches('.sub-promise-list > li')) {
       effect = 'fade-left';
-      element.dataset.aosDelay = String(Math.min(index, 2) * 100);
+
     } else if (element.matches('figure, .sub-doctor-main')) {
       effect = 'zoom-in';
     } else if (element.matches('.sub-promise-intro, .about-mission-copy > .sub-copy-stack') ||
@@ -102,7 +102,6 @@
     }
     element.dataset.aosIntensity = 'strong';
     element.dataset.aos = effect;
-    if (effect === 'zoom-in') element.dataset.aosDuration = '1000';
   };
   let frame = 0;
   let stopped = false;
@@ -129,7 +128,7 @@
 
   try {
     register();
-    window.AOS.init({ duration: strongMotion ? 1200 : 900, easing: 'ease-out-quad', offset: strongMotion ? 160 : 120, once: true, mirror: false, disableMutationObserver: true });
+    window.AOS.init({ duration: 300, easing: 'ease-out-quad', offset: strongMotion ? 160 : 120, once: true, mirror: false, disableMutationObserver: true });
     document.documentElement.classList.add('aos-enabled');
   } catch {
     main.querySelectorAll('[data-subpage-reveal]').forEach(element => {

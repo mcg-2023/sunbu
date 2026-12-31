@@ -2,6 +2,7 @@
 from pathlib import Path
 from shutil import copy2,copytree
 import re,os
+from page_metadata import update_pages
 os.chdir(Path(__file__).resolve().parent)
 base=Path('../yeouido_gitongchan')
 def read(path):return (base/path).read_text(encoding='utf-8-sig')
@@ -45,7 +46,7 @@ for file in ['common','style','revision','subpage','conditions','subpage-motion'
     s=re.sub(r'\[href="(injection|manual-therapy|shockwave|autonomic|location|doctor)\.html"\]', r'[data-related="\1"]', s)
     write(path,normalize_eyebrows(s))
 write('js/layout.js',read('js/layout.js'))
-home=read('js/main.js')
+home=read('js/main.js').replace('duration: 650', 'duration: 300')
 start=home.index('(() => {\n  const slider = document.querySelector("[data-clinic-slider]")')
 end=home.index('(() => {\n  const track = document.querySelector(".facility-track")',start)
 write('js/home.js',home[:start]+home[end:])
@@ -99,7 +100,7 @@ for i, room in enumerate(('waiting', 'consultation', 'ultrasound', 'iv', 'physic
 s = re.sub(r'(src="img/features/rooms-\d\.webp"[^>]*?)width="\d+"\s+height="\d+"', r'\1width="1440" height="960"', s)
 s = re.sub(r'    <section class="principles-section".*?</section>', lambda _: Path('partials/promises.html').read_text(encoding='utf8').strip('\n'), s, flags=re.S)
 s = s.replace('여의도기통찬의 마음', '선부신의손 마취통증의학과의 마음')
-write('index.html',s)
+write('index.html',re.sub(r' data-aos-delay="[0-9]+"', '', s))
 
 # Reuse the story page shell and the same content blocks as the homepage.
 def build_clinic_page(slug, title, sections, scripts):
@@ -160,3 +161,4 @@ f=f[:start]+'''        const href = item.href || (item.id === "top" ? "#top" : "
 f=f.replace('href: "#footer-call-title"', 'href: call')
 f=f.replace('      h(Visit),','      document.getElementById("visit-root") ? ReactDOM.createPortal(h(Visit), document.getElementById("visit-root")) : h(Visit),')
 write('js/components/Footer.js',f)
+update_pages()

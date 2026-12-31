@@ -53,8 +53,9 @@
           h("a", {id:"footer-call-title", href:call, className:"visit-phone"}, phone),
           h("dl", null,
             h("div", null, h("dt", null, "평일"), h("dd", null, "09:00 ~ 19:00")),
-            h("div", null, h("dt", null, "토요일"), h("dd", null, "09:00 ~ 14:00", h("small", null, "점심시간 없이 진료"))),
-            h("div", null, h("dt", null, "점심시간"), h("dd", null, "13:00 ~ 14:00"))
+            h("div", null, h("dt", null, "토요일"), h("dd", null, "09:00 ~ 14:00")),
+            h("div", null, h("dt", null, "평일 점심시간"), h("dd", null, "13:00 ~ 14:00")),
+            h("div", null, h("dt", null, "토요일 점심시간"), h("dd", null, "없음"))
           ),
           h("div", {className:"visit-notices"},
             h("p", null, "※ 진료 종료 30분전 접수 마감"),
