@@ -276,13 +276,6 @@ body, body * { font-weight: 400 !important; }
   background:var(--navy); color:white; overflow:hidden; border-radius:16px;
 }
 .broadcast-track img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
-.broadcast-track figcaption {
-  display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px;
-  text-align:left; font-size:clamp(16px,1.28vw,23px); padding:18px 5%;
-}
-.broadcast-track span { color:var(--yellow); font-size:.82em; }
-.broadcast-track small { font-size:13px; color:#dae6f8; }
-.broadcast-track small + small { width:100%; font-size:12px; }
 #broadcast ul {
   display:flex; flex-wrap:wrap; justify-content:center; gap:10px 28px;
   margin:30px auto 0; width:92%; padding:0; list-style:none; color:#465c77; font-size:15px;
