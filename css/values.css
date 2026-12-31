@@ -13,7 +13,7 @@
   content:"";position:absolute;inset:0;z-index:-1;
   background:url(../img/staff-wave.svg) center / cover no-repeat;opacity:.23;
 }
-#principles #principles-title {text-align:center;margin:14px auto 26px;font-size:clamp(16px,1.3vw,22px)!important;font-weight:400!important;line-height:1.5;letter-spacing:-.035em;text-wrap:balance}
+#principles #principles-title {text-align:center;margin:0 auto 26px;font-size:clamp(16px,1.3vw,22px)!important;font-weight:400!important;line-height:1.5;letter-spacing:-.035em;text-wrap:balance}
 #principles .promise-intro p {color:#fff;text-align:center;font-size:clamp(20px,2.6vw,42px)!important;font-weight:600;line-height:1.55;letter-spacing:-.045em;word-break:keep-all;text-wrap:balance}
 #principles .promise-list,.care-stage {width:min(78%,1140px);margin-inline:auto}
 #principles .promise-list {
