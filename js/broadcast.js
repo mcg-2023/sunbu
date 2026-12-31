@@ -1,10 +1,13 @@
-(() => {
-  const viewport = document.querySelector('.broadcast-scroll');
-  if (!viewport || !Element.prototype.animate) return;
+if (Element.prototype.animate) {
+  document.querySelectorAll('.broadcast-scroll').forEach(setupBroadcastTrack);
+}
+
+function setupBroadcastTrack(viewport) {
+  const reverse = viewport.hasAttribute('data-reverse');
   const track = viewport.firstElementChild;
   const cards = [...track.children];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const speed = 42; // CSS pixels per second
+  const speed = reverse ? 32 : 42; // CSS pixels per second
   let motion, distance, startX, startTime;
 
   function sync() {
@@ -14,7 +17,7 @@
   }
 
   function layout() {
-    const progress = motion?.effect.getComputedTiming().progress || 0;
+    const progress = motion ? (motion.currentTime * speed / 1000 / distance) % 1 : 0;
     motion?.cancel();
     motion = null;
     track.querySelectorAll('[aria-hidden]').forEach(copy => copy.remove());
@@ -33,14 +36,14 @@
     motion = track.animate([
       { transform: 'translate3d(0,0,0)' },
       { transform: 'translate3d(' + -distance + 'px,0,0)' }
-    ], { duration: distance * 1000 / speed, iterations: Infinity, easing: 'linear' });
+    ], { duration: distance * 1000 / speed, iterations: Infinity, easing: 'linear', direction: reverse ? 'reverse' : 'normal' });
     motion.currentTime = progress * distance * 1000 / speed;
     sync();
   }
 
   function shift(px) {
     const duration = distance * 1000 / speed;
-    motion.currentTime = ((startTime + px * 1000 / speed) % duration + duration) % duration;
+    motion.currentTime = ((startTime + (reverse ? -px : px) * 1000 / speed) % duration + duration) % duration;
   }
   viewport.addEventListener('pointerdown', event => {
     if (!motion || event.pointerType === 'mouse' || !event.isPrimary) return;
@@ -71,4 +74,4 @@
     observer.disconnect();
   }, { rootMargin: '600px' }).observe(viewport);
   new ResizeObserver(layout).observe(viewport);
-})();
+}
