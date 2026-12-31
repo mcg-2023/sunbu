@@ -185,7 +185,7 @@ body, body * { font-weight: 400 !important; }
 }
 
 #staff { position:relative; isolation:isolate; display:block; height:auto; padding:clamp(56px,5vw,96px) 0 0; background:white; color:var(--navy); }
-#staff::before { content:""; position:absolute; inset:18% 0 0; z-index:-1; background:url(../img/staff-wave.svg) center / 100% 100% no-repeat; opacity:.3; mask-image:linear-gradient(to right,black 10%,#0002 57%,#0001 74%,black); }
+:where(body:not([data-page="doctor"])) #staff::before { content:""; position:absolute; inset:18% 0 0; z-index:-1; background:url(../img/staff-wave.svg) center / 100% 100% no-repeat; opacity:.3; mask-image:linear-gradient(to right,black 10%,#0002 57%,#0001 74%,black); }
 .staff-inner { width:min(80%,1440px); margin:auto; }
 #staff-title { margin:10px 0 0; font-size:clamp(32px,3vw,56px); letter-spacing:-.05em; text-align:left; color:inherit; }
 .staff-profile { display:grid; grid-template-columns:54% 46%; align-items:center; }
@@ -210,7 +210,7 @@ body, body * { font-weight: 400 !important; }
  .staff-inner {width:86%}
  .staff-profile {display:block}
  .staff-profile figure {width:min(100%,440px); margin-top:18px}
- #staff::before {inset:12% 0 45%;mask-image:none}
+ :where(body:not([data-page="doctor"])) #staff::before {inset:12% 0 45%;mask-image:none}
  .staff-message {margin:auto; text-align:center; padding:22px 0 54px; max-width:440px}
  .staff-message h3 {margin-bottom:16px}
  #staff p {font-size:15px}
