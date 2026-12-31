@@ -58,3 +58,54 @@
 .clinic-page {padding-top:var(--header-height)}
 .clinic-page #director {scroll-margin-top:var(--header-height)}
 .clinic-page > section:first-child {margin-top:0}
+
+.story :is(.story-meaning,.story-visit,.story-town) {
+  padding-block:clamp(72px,8vw,128px);
+  display:block;height:auto;min-height:0;
+}
+.story :is(.story-meaning,.story-visit,.story-town) h2 {
+  font-size:clamp(28px,2.6vw,42px);line-height:1.4;letter-spacing:-.05em;
+  margin:0;color:inherit;text-wrap:balance;
+}
+.story-meaning {background:#f1f6fb;text-align:left}
+.story-meaning .story-wrap {display:grid;grid-template-columns:40% 1fr;gap:4%}
+.story-meaning .story-copy p:last-child {margin-bottom:0}
+.story #meaning-title {text-align:left;margin-top:32px}
+#meaning-title span {display:block;color:var(--yellow);font:100px/.6 Georgia,serif!important}
+.story-visit {text-align:center}
+.story-steps {
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  padding:0;margin:clamp(32px,4vw,60px) 0 0;counter-reset:visit-step;
+}
+.story-steps li {
+  display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:18px;
+  padding:clamp(22px,2vw,34px);border:1px solid #d9e3ed;border-radius:18px;
+  text-align:left;counter-increment:visit-step;
+}
+.story-steps li::before {
+  content:counter(visit-step,decimal-leading-zero);font:italic 38px/1 Georgia,serif;
+  width:fit-content;background:linear-gradient(transparent 76%,var(--yellow) 76% 94%,transparent 94%);
+}
+.story-steps h3 {color:var(--navy);font-size:clamp(21px,1.55vw,25px);line-height:1.4;margin:0;text-wrap:balance}
+.story-steps p {font-size:16px;line-height:1.8;color:#41536b;margin:0;text-align:left}
+.story-town {background:var(--navy);color:white;text-align:center}
+.story-town p {font-size:clamp(16px,1.2vw,19px);line-height:1.9;margin:26px auto 0;color:white;text-wrap:pretty}
+.story-town a {
+  display:inline-block;margin-top:38px;background:var(--yellow);color:var(--navy);
+  padding:15px 32px;border-radius:32px;font-size:16px;
+}
+.story-town a:is(:hover,:focus-visible) {background:white}
+@media(max-width:1180px) {
+  .story-steps {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:1000px) {
+  .story-meaning .story-wrap {display:block}
+  .story #meaning-title {margin-bottom:30px}
+}
+@media(max-width:760px) {
+  .story-steps {grid-template-columns:1fr;gap:14px}
+  .story-steps li {gap:12px}
+  .story-steps li::before {font-size:30px}
+  .story-town br {display:none}
+  .story-town p {text-align:left}
+}
