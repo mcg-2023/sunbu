@@ -642,6 +642,22 @@ html:has(.clinic-policy[open]) { overflow:hidden; }
 .promise-list.has-active li:not(.is-active) {opacity:.9}
 .promise-list li.is-active h3 {color:var(--yellow)}
 .promise-list li.is-active::after {transform:scaleX(1)}
+
+/* Homepage only. The standalone promise page keeps its navy theme. */
+.hero ~ #principles {
+  padding-block:clamp(108px,12vw,210px);
+  background:#eaf1f8;
+  color:var(--navy);
+}
+.hero ~ #principles :is(.eyebrow,#principles-title,#principles-title span) {color:var(--navy)!important}
+.hero ~ #principles p {color:#354961}
+.hero ~ #principles :is(.promise-list,li) {border-color:#bdcddd}
+.hero ~ #principles :is(h3,li>span) {color:#526883}
+.hero ~ #principles .is-active :is(h3,span) {color:var(--navy)}
+.hero ~ #principles .is-active h3 {
+  width:fit-content;
+  background:linear-gradient(transparent 70%,#ffe384 70% 94%,transparent 94%);
+}
 @media(prefers-reduced-motion:no-preference) {
   .promise-list li {transition:opacity .3s ease}
   .promise-list h3 {transition:color .35s ease}
