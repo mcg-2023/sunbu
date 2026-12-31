@@ -59,7 +59,7 @@
   const isActive = (item) => itemPages(item).some(href => href.split("#")[0] === currentPage);
   const navHref = ({href}) => {
     const page = href.split(".")[0];
-    const ids = {about:"intro", doctor:"staff",values:"principles"};
+    const ids = {doctor:"staff",values:"principles"};
     const home = isSubPage ? "../index.html" : "";
     if (ids[page]) return home + "#" + ids[page];
     return subPrefix + href;
