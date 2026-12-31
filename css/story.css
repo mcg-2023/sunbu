@@ -88,13 +88,12 @@
 }
 .story-steps h3 {color:var(--navy);font-size:clamp(21px,1.55vw,25px);line-height:1.4;margin:0;text-wrap:balance}
 .story-steps p {font-size:16px;line-height:1.8;color:#41536b;margin:0;text-align:left}
-.story-town {background:var(--navy);color:white;text-align:center}
-.story-town p {font-size:clamp(16px,1.2vw,19px);line-height:1.9;margin:26px auto 0;color:white;text-wrap:pretty}
-.story-town a {
-  display:inline-block;margin-top:38px;background:var(--yellow);color:var(--navy);
-  padding:15px 32px;border-radius:32px;font-size:16px;
+.story-town {
+  background:linear-gradient(90deg, #102449ce, #102449e6 50%, #102449ce),
+    var(--navy) url("../img/features/rooms-0.webp") center / cover no-repeat;
+  color:white;text-align:center;
 }
-.story-town a:is(:hover,:focus-visible) {background:white}
+.story-town p {font-size:clamp(16px,1.2vw,19px);line-height:1.9;margin:26px auto 0;color:white;text-wrap:pretty}
 @media(max-width:1180px) {
   .story-steps {grid-template-columns:repeat(2,1fr)}
 }
