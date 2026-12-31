@@ -566,7 +566,7 @@ body, body * { font-weight: 400 !important; }
   line-height:1.24;
   text-wrap:balance;
 }
-#main-content > .sub-hero :is(.sub-hero-desc,.injection-heading p,blockquote) {
+#main-content > .sub-hero :is(.sub-hero-desc,blockquote) {
   font-size:var(--sub-hero-description) !important;
   line-height:1.65;
   text-wrap:balance;
