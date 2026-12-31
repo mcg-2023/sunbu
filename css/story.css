@@ -1,6 +1,7 @@
 .story {color:var(--navy);word-break:keep-all;letter-spacing:-.035em}
 .story-wrap {width:min(82%,1240px);margin:auto}
 .story .story-hero {
+  display:flex;align-items:center;
   padding:calc(var(--header-height) + 48px) 0 0;
   background:radial-gradient(ellipse at 50% 120%,#3b6289,transparent 62%),#102449;
 }

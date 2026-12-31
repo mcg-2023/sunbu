@@ -22,8 +22,7 @@
 }
 
 #main-content .injection-hero {
-  display:block!important;position:relative;min-height:0;height:auto;
-  padding:calc(var(--header-height) + clamp(28px,4vw,70px)) 0 clamp(44px,5vw,80px);
+  display:flex!important;align-items:center;position:relative;
   background:radial-gradient(ellipse at 90% 95%,#553354,transparent 55%),#102449;
 }
 #main-content .injection-hero::before,#main-content .injection-hero::after {display:none}
@@ -45,7 +44,6 @@
 .injection-compare b {font:italic 18px Georgia;color:#78859b}
 .injection-compare small {display:block;margin-top:5px;font-size:.82em}
 .injection-compare span:last-child,.steroid-note strong {color:#b21958}
-.injection-layout .injection-disclaimer {grid-column:2;margin:18px 0 0;color:white;line-height:1.6;font-size:16px;text-align:center}
 #shintong {scroll-margin-top:var(--header-height)}
 .steroid-note {padding:clamp(24px,4vw,56px);border:none;border-radius:20px;background:linear-gradient(115deg,#f7f9fe,#ffedf4)}
 .steroid-note h3 {font-size:clamp(21px,2vw,32px);line-height:1.45}
@@ -57,6 +55,13 @@
  .injection-heading {margin-bottom:24px}
  .injection-compare figcaption {font-size:clamp(13px,3.8vw,19px);padding:15px 0}
  .injection-compare b {font-size:13px}
+}
+@media(max-width:720px) {
+ .injection-layout {max-width:440px}
+ .injection-heading {margin-bottom:16px}
+ #main-content #injection-title {font-size:36px;margin:6px 0 10px}
+ .injection-heading p {font-size:17px;line-height:1.5;margin:0}
+ .injection-compare figcaption {padding:10px 0}
 }
 @media(prefers-reduced-motion:no-preference) {
  .injection-compare {animation:injection-arrive .85s ease-out both}

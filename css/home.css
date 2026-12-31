@@ -559,6 +559,8 @@ body, body * { font-weight: 400 !important; }
 
 /* Hero photos are supplied by the page, including the mobile layout. */
 .subpage-main .sub-hero { background: #102449; }
+#main-content > .sub-hero {min-height:var(--sub-hero-height);height:auto;margin-top:0}
+#main-content.subpage-main > .sub-hero {padding:calc(var(--header-height) + 12px) 0 16px}
 .pain-system-section,
 .condition-editorial-page .condition-philosophy {
   background: radial-gradient(ellipse at 85% 110%, #22456c, transparent 60%),

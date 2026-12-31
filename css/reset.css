@@ -13,6 +13,7 @@
 }
 
 html {
+  --sub-hero-height:640px;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 16px);
   -webkit-text-size-adjust: 100%;
@@ -51,4 +52,8 @@ textarea {
 
 button {
   cursor: pointer;
+}
+
+@media (max-width:720px) {
+  html { --sub-hero-height:480px; }
 }
