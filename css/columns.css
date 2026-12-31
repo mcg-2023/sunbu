@@ -1,6 +1,5 @@
 [data-page="columns"] .sub-hero h2 {
   margin-top:12px;
-  font-size:clamp(36px,3.4vw,54px) !important;
 }
 .columns {
   width:min(1120px,84%);

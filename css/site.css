@@ -50,7 +50,7 @@ footer .wrap{padding:50px 0;gap:30px;font-size:15px}
 footer a:last-child{margin-left:auto}
 .banner{min-height:var(--sub-hero-height);margin-top:calc(-1 * var(--header-height));padding-top:var(--header-height);justify-content:center}
 .banner:after{background:#071a4099}
-.banner h1{font-size:48px}
+.banner h1{font-size:var(--sub-hero-title);line-height:1.24}
 .text{max-width:1060px}
 .text p{color:#384b6c;font-size:20px;margin:16px 0}
 .text h3{margin-top:36px}
@@ -79,7 +79,6 @@ footer .wrap{flex-wrap:wrap}footer .wrap>span{order:3;width:100%}
 .block{padding:50px 0}.tag{font-size:12px}h2{font-size:27px;margin:12px 0 24px}
 .cards img{aspect-ratio:1}.cards span{font-size:18px}
 .info .wrap{display:block}.info a{display:block;padding:20px;font-size:18px}
-.banner h1{font-size:30px}
 .tabs{gap:7px;margin-bottom:32px}.tabs a{font-size:15px;padding:8px 12px}.text p{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

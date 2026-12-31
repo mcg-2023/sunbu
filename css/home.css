@@ -561,6 +561,16 @@ body, body * { font-weight: 400 !important; }
 .subpage-main .sub-hero { background: #102449; }
 #main-content > .sub-hero {min-height:var(--sub-hero-height);height:auto;margin-top:0}
 #main-content.subpage-main > .sub-hero {padding:calc(var(--header-height) + 12px) 0 16px}
+#main-content > .sub-hero :is(h1,h2) {
+  font-size:var(--sub-hero-title) !important;
+  line-height:1.24;
+  text-wrap:balance;
+}
+#main-content > .sub-hero :is(.sub-hero-desc,.injection-heading p,blockquote) {
+  font-size:var(--sub-hero-description) !important;
+  line-height:1.65;
+  text-wrap:balance;
+}
 .pain-system-section,
 .condition-editorial-page .condition-philosophy {
   background: radial-gradient(ellipse at 85% 110%, #22456c, transparent 60%),
