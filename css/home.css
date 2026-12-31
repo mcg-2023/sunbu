@@ -217,7 +217,9 @@ body, body * { font-weight: 400 !important; }
  #staff .staff-quote {font-size:22px}
 }
 
-.staff-credentials { padding:clamp(36px,4vw,76px) 0; background:#e1eef7; }
+.staff-credentials { padding:clamp(36px,4vw,76px) 0; background:#e1eef7; overflow-x:clip; }
+.credential-card[data-aos="fade-right"]:not(.aos-animate) {transform:translateX(max(-64px,-6vw))}
+.credential-card[data-aos="fade-left"]:not(.aos-animate) {transform:translateX(min(64px,6vw))}
 .credentials-inner {
   width:min(80%,1440px); margin:auto; display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,2.8vw,48px);

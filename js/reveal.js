@@ -27,12 +27,16 @@
     '.iv-recommendations > ul',
   ].join(',');
   const photos = 'figure,.visit-layout,.focus-layout,.space-sliders,.equipment-gallery,.sub-disease-slider';
-  const stagger = '.credential-card,.story-steps li,.promise-list li';
+  const stagger = '.story-steps li,.promise-list li';
   function register() {
     document.querySelectorAll(targets).forEach(element => {
       if (element.closest('[data-aos],[hidden],[aria-hidden="true"],.condition-symptoms') ||
           !element.getClientRects().length) return;
-      element.dataset.aos = element.matches(photos) ? 'fade' : 'fade-up';
+      if (element.matches('.credential-card')) {
+        element.dataset.aos = element.matches(':first-child') ? 'fade-right' : 'fade-left';
+      } else {
+        element.dataset.aos = element.matches(photos) ? 'fade' : 'fade-up';
+      }
       if (element.matches(stagger)) {
         const index = [...element.parentElement.children].indexOf(element);
         element.dataset.aosDelay = String(Math.min(index, 3) * 100);
