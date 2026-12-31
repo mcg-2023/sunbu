@@ -106,8 +106,8 @@ write('index.html',re.sub(r' data-aos-delay="[0-9]+"', '', s))
 def build_clinic_page(slug, title, sections, scripts):
     story = Path('sub/about.html').read_text(encoding='utf8')
     head = story.split('  <main')[0].replace('신의손 스토리', title).replace('data-page="about"', f'data-page="{slug}"')
-    if 'director' in sections:
-        head = head.replace('</head>', '<link rel="stylesheet" href="../css/director.css">\n</head>')
+    if slug == 'values':
+        head = head.replace('</head>', '<link rel="stylesheet" href="../css/values.css">\n</head>')
     content = '\n'.join(Path(f'partials/{section}.html').read_text(encoding='utf8').rstrip() for section in sections)
     content = content.replace('src="img/', 'src="../img/').replace('href="#director"', 'href="values.html#director"').replace('href="#pain-system"', 'href="../index.html#pain-system"')
     content = content.replace('>의료진 소개</h2>', '>신의손 의료진</h2>')
@@ -117,7 +117,7 @@ def build_clinic_page(slug, title, sections, scripts):
     write(f'sub/{slug}.html', page + tail.replace('</body>', extra + '</body>'))
 
 build_clinic_page('doctor', '신의손 의료진', ['staff', 'broadcast'], ['broadcast'])
-build_clinic_page('values', '신의손 약속', ['promises', 'director'], ['promises', 'director'])
+build_clinic_page('values', '신의손 약속', ['promises', 'director'], [])
 
 lines=read('js/components/Footer.js').splitlines(True)
 def part(a,b):return ''.join(lines[a-1:b])
